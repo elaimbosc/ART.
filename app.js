@@ -1,8 +1,14 @@
 import {
   LINES,
+  FONT_SIZE,
+  MARGIN_X,
+  VERTICAL_SCALE,
   createLetterSchedule,
-  easeOutCubic,
+  easeOutQuart,
   getLetterProgress,
+  getTrackedOffset,
+  getTrackedWidth,
+  getVerticalMetrics,
   isScheduleComplete,
 } from './animation.js';
 
@@ -12,34 +18,34 @@ const replayButton = document.querySelector('#replay');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const width = canvas.width;
 const height = canvas.height;
-const leftMargin = 72;
-const maxTextWidth = width - leftMargin * 2;
-const baselines = [370, 710, 1050, 1390, 1730];
+const maxTextWidth = width - MARGIN_X * 2;
+const verticalMetrics = getVerticalMetrics({ height });
 
 let letters = [];
 let schedule = [];
+let scheduleById = new Map();
 let frame = 0;
 let startedAt = 0;
-let fontSize = 200;
+let horizontalScale = 1;
 
-function setFont(size) {
-  context.font = `500 ${size}px Arial, Helvetica, sans-serif`;
+function setFont() {
+  context.font = `400 ${FONT_SIZE}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
 }
 
-function fitFontSize() {
-  setFont(200);
-  fontSize = Math.floor(
-    Math.min(
-      ...LINES.map((line) =>
-        Math.min(200, (200 * maxTextWidth) / context.measureText(line).width),
-      ),
-    ),
+function measureText(text) {
+  return context.measureText(text).width;
+}
+
+function fitHorizontalScale() {
+  setFont();
+  const widestLine = Math.max(
+    ...LINES.map((line) => getTrackedWidth(line, FONT_SIZE, measureText)),
   );
-  setFont(fontSize);
+  horizontalScale = Math.min(1, maxTextWidth / widestLine);
 }
 
 function buildLetters() {
-  fitFontSize();
+  fitHorizontalScale();
 
   return LINES.flatMap((line, lineIndex) =>
     [...line].flatMap((character, characterIndex) => {
@@ -47,19 +53,22 @@ function buildLetters() {
         return [];
       }
 
+      const prefix = line.slice(0, characterIndex);
+      const advance =
+        context.measureText(line.slice(0, characterIndex + 1)).width -
+        context.measureText(prefix).width;
       const x =
-        leftMargin + context.measureText(line.slice(0, characterIndex)).width;
-      const nextX =
-        leftMargin + context.measureText(line.slice(0, characterIndex + 1)).width;
+        MARGIN_X +
+        getTrackedOffset(line, characterIndex, FONT_SIZE, measureText) *
+          horizontalScale;
 
       return [
         {
           id: `${lineIndex}-${characterIndex}`,
           character,
           x,
-          y: baselines[lineIndex],
-          width: nextX - x,
-          fontSize,
+          y: verticalMetrics.baselines[lineIndex],
+          advance,
         },
       ];
     }),
@@ -95,31 +104,33 @@ function drawLetter(letter, elapsed) {
     return;
   }
 
-  const eased = easeOutCubic(progress);
-  const scale = 0.84 + 0.16 * eased;
-  const centerX = letter.x + letter.width / 2;
-  const centerY = letter.y - letter.fontSize * 0.34;
+  const eased = easeOutQuart(progress);
+  const centerX = letter.x + (letter.advance * horizontalScale) / 2;
+  const centerY = letter.y - verticalMetrics.capHeight / 2;
+  const baselineOffset = verticalMetrics.capHeight / (2 * VERTICAL_SCALE);
 
   context.save();
   context.globalAlpha = eased;
-  context.translate(centerX, centerY + (1 - eased) * 30);
-  context.rotate(letter.rotation * (1 - eased));
-  context.scale(scale, scale);
+  context.translate(centerX, centerY + (1 - eased) * 36);
+  context.scale(horizontalScale, VERTICAL_SCALE);
   context.fillStyle = '#050505';
-  context.fillText(
-    letter.character,
-    -letter.width / 2,
-    letter.fontSize * 0.34,
-  );
+  context.fillText(letter.character, -letter.advance / 2, baselineOffset);
   context.restore();
 }
 
 function drawScene(elapsed) {
   context.clearRect(0, 0, width, height);
   drawBackground();
-  setFont(fontSize);
+  setFont();
   context.textBaseline = 'alphabetic';
-  schedule.forEach((letter) => drawLetter(letter, elapsed));
+
+  letters.forEach((letter) => {
+    const scheduledLetter = scheduleById.get(letter.id);
+
+    if (scheduledLetter) {
+      drawLetter(scheduledLetter, elapsed);
+    }
+  });
 }
 
 function render(now) {
@@ -137,6 +148,7 @@ function render(now) {
 function replay() {
   cancelAnimationFrame(frame);
   schedule = createLetterSchedule(letters);
+  scheduleById = new Map(schedule.map((letter) => [letter.id, letter]));
 
   if (reducedMotion.matches) {
     drawScene(Number.POSITIVE_INFINITY);

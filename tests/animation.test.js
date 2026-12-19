@@ -3,9 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   LINES,
+  MARGIN_BOTTOM,
+  MARGIN_TOP,
+  TRACKING_EM,
+  VERTICAL_SCALE,
   createLetterSchedule,
-  easeOutCubic,
+  easeOutQuart,
   getLetterProgress,
+  getTrackedOffset,
+  getTrackedWidth,
+  getVerticalMetrics,
   isScheduleComplete,
   shuffle,
 } from '../animation.js';
@@ -28,6 +35,28 @@ test('le canvas est bien en 1080 × 1920, soit un ratio 9:16', () => {
 
   assert.deepEqual([width, height], [1080, 1920]);
   assert.equal(width * 16, height * 9);
+});
+
+test('le crénage négatif provoque un chevauchement des lettres', () => {
+  const measure = (text) => text.length * 100;
+  const secondLetterX = getTrackedOffset('AB', 1, 100, measure);
+
+  assert.ok(TRACKING_EM < 0);
+  assert.equal(secondLetterX, 76);
+  assert.ok(secondLetterX < 100);
+  assert.equal(getTrackedWidth('AB', 100, measure), 176);
+});
+
+test('la hauteur étirée chevauche les lignes tout en préservant les marges', () => {
+  const metrics = getVerticalMetrics();
+
+  assert.ok(VERTICAL_SCALE > 1);
+  assert.ok(
+    Math.abs(metrics.firstBaseline - metrics.capHeight - MARGIN_TOP) < 1e-9,
+  );
+  assert.ok(Math.abs(metrics.lastBaseline - (1920 - MARGIN_BOTTOM)) < 1e-9);
+  assert.ok(metrics.leading < metrics.capHeight);
+  assert.equal(metrics.baselines.length, LINES.length);
 });
 
 test('shuffle conserve tous les éléments sans modifier la source', () => {
@@ -60,7 +89,6 @@ test('createLetterSchedule programme chaque lettre une seule fois', () => {
   schedule.forEach((letter) => {
     assert.ok(Number.isFinite(letter.start));
     assert.ok(letter.start >= 0);
-    assert.ok(Math.abs(letter.rotation) <= 0.06);
   });
 });
 
@@ -75,10 +103,10 @@ test('getLetterProgress borne la progression entre 0 et 1', () => {
   assert.equal(getLetterProgress(letter, 200, 0), 1);
 });
 
-test('easeOutCubic commence à 0, finit à 1 et accélère au départ', () => {
-  assert.equal(easeOutCubic(0), 0);
-  assert.equal(easeOutCubic(1), 1);
-  assert.ok(easeOutCubic(0.5) > 0.5);
+test('easeOutQuart commence à 0, finit à 1 et décélère franchement', () => {
+  assert.equal(easeOutQuart(0), 0);
+  assert.equal(easeOutQuart(1), 1);
+  assert.ok(easeOutQuart(0.5) > 0.9);
 });
 
 test('isScheduleComplete attend la fin de la dernière lettre', () => {
