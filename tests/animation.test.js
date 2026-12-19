@@ -37,25 +37,28 @@ test('le canvas est bien en 1080 × 1920, soit un ratio 9:16', () => {
   assert.equal(width * 16, height * 9);
 });
 
-test('le crénage négatif provoque un chevauchement des lettres', () => {
+test('le crénage reste léger et préserve les espaces entre les mots', () => {
   const measure = (text) => text.length * 100;
   const secondLetterX = getTrackedOffset('AB', 1, 100, measure);
 
   assert.ok(TRACKING_EM < 0);
-  assert.equal(secondLetterX, 76);
-  assert.ok(secondLetterX < 100);
-  assert.equal(getTrackedWidth('AB', 100, measure), 176);
+  assert.ok(TRACKING_EM >= -0.05);
+  assert.equal(secondLetterX, 97);
+  assert.ok(secondLetterX >= 95);
+  assert.equal(getTrackedWidth('AB', 100, measure), 197);
+  assert.ok(getTrackedWidth('A B', 100, measure) > 300);
 });
 
-test('la hauteur étirée chevauche les lignes tout en préservant les marges', () => {
+test('l’interligne aéré préserve les marges comme sur l’image source', () => {
   const metrics = getVerticalMetrics();
 
-  assert.ok(VERTICAL_SCALE > 1);
+  assert.ok(VERTICAL_SCALE >= 1);
+  assert.ok(VERTICAL_SCALE <= 1.25);
   assert.ok(
     Math.abs(metrics.firstBaseline - metrics.capHeight - MARGIN_TOP) < 1e-9,
   );
   assert.ok(Math.abs(metrics.lastBaseline - (1920 - MARGIN_BOTTOM)) < 1e-9);
-  assert.ok(metrics.leading < metrics.capHeight);
+  assert.ok(metrics.leading > metrics.capHeight * 1.4);
   assert.equal(metrics.baselines.length, LINES.length);
 });
 

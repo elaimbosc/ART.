@@ -7,10 +7,10 @@ export const LINES = Object.freeze([
 ]);
 
 export const APPEAR_DURATION = 420;
-export const FONT_SIZE = 320;
-export const TRACKING_EM = -0.24;
-export const WORD_SPACING_EM = 0.16;
-export const VERTICAL_SCALE = 1.45;
+export const FONT_SIZE = 220;
+export const TRACKING_EM = -0.03;
+export const WORD_SPACING_EM = 0.08;
+export const VERTICAL_SCALE = 1.18;
 export const MARGIN_X = 72;
 export const MARGIN_TOP = 220;
 export const MARGIN_BOTTOM = 190;

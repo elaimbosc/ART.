@@ -5,12 +5,13 @@ Animation typographique verticale **9:16** inspirée du visuel source `assets/AR
 ## Direction minimaliste
 
 - Canvas de **1080 × 1920 pixels** avec le fond gris d’origine.
-- **Helvetica Neue** en graisse 400.
-- Crénage de **−0,24 em** pour faire se superposer les lettres.
-- Échelle verticale de **1,45** et interligne inférieur à la hauteur des capitales.
+- **Helvetica Neue** en graisse 400, alignée à gauche comme sur l’image source.
+- Crénage léger de **−0,03 em** et espaces de mots préservés.
+- Échelle verticale de **1,18** pour donner de la présence sans déformer excessivement les lettres.
+- Interligne supérieur à la hauteur des capitales : les lignes restent lisibles et ne se chevauchent plus.
 - Marges fixes : **72 px** à gauche et à droite, **220 px** en haut et **190 px** en bas.
 - Apparition aléatoire des 30 lettres avec fondu et translation verticale, sans rotation ni zoom.
-- Courbe `easeOutQuart` et ordre de superposition stable dans le sens de lecture.
+- Courbe `easeOutQuart` et ordre de dessin stable dans le sens de lecture.
 - Bouton **Rejouer · nouvel ordre** et respect de `prefers-reduced-motion`.
 
 ## Références consultées
@@ -22,10 +23,10 @@ Animation typographique verticale **9:16** inspirée du visuel source `assets/AR
 ## Lancer localement
 
 ```sh
-python3 -m http.server 8001 --bind 127.0.0.1
+python3 -m http.server 8003 --bind 127.0.0.1
 ```
 
-Ouvrir ensuite `http://127.0.0.1:8001` dans un navigateur.
+Ouvrir ensuite `http://127.0.0.1:8003` dans un navigateur.
 
 ## Vérifications
 
