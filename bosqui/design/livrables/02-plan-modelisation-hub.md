@@ -39,7 +39,7 @@ Ce sont des estimations tirées du croquis et de l'étude de volume. Elles seron
 5. **Pièces d'essai** : l'anneau d'écran et l'emboîtement de la tuque, imprimés seuls.
 6. **Livraison** : STL et STEP pour l'impression, GLB pour les apps, sources du modèle.
 
-La **version 2** est livrée dans `modele-v2/` : environ 82 mm de haut, écran rond de 1,75 po, quatre vis M2 × 6. Elle remplace l'étude à 1,46 po. Elle n'a jamais été imprimée et la chaleur n'est pas calculée.
+La **version 3** est livrée dans `modele-v3/` : environ 88 mm avec les cornes de haut, écran rond de 1,75 po, quatre vis M2 × 6. Elle remplace l'étude à 1,46 po. Elle n'a jamais été imprimée et la chaleur n'est pas calculée.
 
 ## 4. Informations nécessaires avant de figer les dimensions
 

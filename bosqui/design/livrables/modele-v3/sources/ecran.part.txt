@@ -1,0 +1,28 @@
+partdown 3
+part "Écran rond 1,75 pouce" {
+  // why: le module dont l'image remplit le mieux un verre rond (44 mm sur 49), avec deux micros et une prise pour haut-parleur
+  // rough: volumes simplifiés d'après le plan coté du fabricant, masse estimée
+  bought
+  designation "Waveshare ESP32-S3-Touch-AMOLED-1.75"
+  mass 30 g
+  color "#ffffff"
+  frame dos_verre = place(origin: [0, -27.433 mm, 35.734 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch verre_plan on dos_verre { contour = circle(d: 48.96 mm) }
+  verre = extrude(verre_plan, 1.1 mm)
+  sketch corps_plan on dos_verre { contour = circle(d: 46 mm) }
+  corps = extrude(corps_plan, 5.8 mm, down: true)
+  frame carte = place(origin: [0, -21.902 mm, 34.355 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch puces_plan on carte { contour = rect(26 mm, 22 mm) }
+  puces = extrude(puces_plan, 2 mm, down: true)
+  sketch pieds_plan on carte { contour = repeat(circle(d: 3.4 mm), at: [[-20.5 mm, 0], [14.7 mm, 13.75 mm], [14.7 mm, -13.75 mm]]) }
+  pieds = extrude(pieds_plan, 3.6 mm, down: true)
+  sketch usb_plan on carte { contour = rect(9 mm, 7.5 mm, center: [0, 20.05 mm]) }
+  usb = extrude(usb_plan, 3.3 mm, down: true)
+  // L'image s'affiche ici : le modèle la laisse toute blanche
+  frame dessus_verre = place(origin: [0, -28.451 mm, 35.988 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch image_plan on dessus_verre { contour = circle(d: 43.76 mm) }
+  image = extrude(image_plan, 0.1 mm)
+  color corps.sides "#24272c"
+  color puces.end "#1f4a3a"
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Contour de l'œil" {
+  material "PLA"
+  color "#1d1d1f"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param epais: length = 4.2 mm in 4..4.6 mm "Épaisseur"
+  param verre_d: length = 48.96 mm in 48.5..49.5 mm "Diamètre du verre"
+  param vue_d: length = 44.6 mm in 44..45.5 mm "Ouverture sur l'image"
+
+  // Paupière noire toute ronde, plus épaisse en bas ; les deux pattes du haut se cachent sous le bonnet
+  frame appui = place(origin: [0, -27.336 mm, 35.710 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch plan on appui { contour = round(circle(r: 27.20 mm) + circle(r: 28.30 mm, center: [0, -2.2 mm]) + repeat(circle(r: 3.20 mm), at: [[-20.800 mm, 17.200 mm], [20.800 mm, 17.200 mm]]), 2 mm) }
+  corps = extrude(plan, epais)
+  // Bord bombé, doux au toucher
+  bord = fillet(edges(corps.end, corps.sides), 1.8 mm)
+  // Logement du verre, par l'arrière
+  frame dos = place(origin: [0, -27.336 mm, 35.710 mm], z: [0, 0.970296, -0.241922], x: [1, 0, 0])
+  sketch verre_dos on dos { contour = circle(d: verre_d + 0.4 mm) }
+  verre = cut(verre_dos, depth: 1.3 mm)
+  // Fenêtre biseautée
+  frame face = place(origin: [0, -31.799 mm, 36.823 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch vue_plan on face { contour = circle(d: vue_d) }
+  vue = cut(vue_plan, depth: 6 mm)
+  sketch biseau_plan on face { contour = circle(d: vue_d + 4 mm) }
+  biseau = cut(biseau_plan, depth: 2 mm, draft: 44 deg)
+  // Les trois cernes du dessin, devenus des plis doux
+  sketch plis_plan on face { plis = stroke([-14.2 mm, -21.2 mm], arc([14.2 mm, -21.2 mm], through: [0, -26 mm]), width: 0.9 mm) + stroke([-11 mm, -25.4 mm], arc([11 mm, -25.4 mm], through: [0, -28.1 mm]), width: 0.9 mm) }
+  plis = cut(plis_plan, depth: 1 mm)
+  // Avant-trous des vis M2, borgnes
+  sketch vis_plan on dos { trous = repeat(circle(d: 1.7 mm), at: [[-20.800 mm, -17.200 mm], [20.800 mm, -17.200 mm], [-20.800 mm, 17.600 mm], [20.800 mm, 17.600 mm]]) }
+  vis = cut(vis_plan, depth: 3 mm)
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -31.411 mm, 36.726 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+}

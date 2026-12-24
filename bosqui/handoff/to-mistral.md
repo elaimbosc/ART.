@@ -86,3 +86,14 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Décisions proposées : aucun texte utile au-dessus de 174 px à partir du haut. Six états : repos, regard, clignement, heure et météo, étoile, libre
 - Questions pour Mistral : quel format d'image et combien d'images par seconde pour les animations ?
 - Prochaine action attendue : dessins de l'utilisateur
+
+### 2026-12-24 — Modèle 3D version 3 et images de l'œil
+
+- Statut : terminé pour cette itération, prototype jamais imprimé
+- Contexte lu : demandes de l'utilisateur sur l'écran et les cornes
+- Travail réalisé : écran blanc, œil en image, cornes rondes et convergentes. La version 3 remplace la version 2, retirée du dossier et gardée dans l'historique Git
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/modele-v3/`, `02-plan-modelisation-hub.md`, `decisions.md`
+- À utiliser dans le code : `modele-v3/oeil/iris_466.png` et `paupiere_466.png` sont transparents et se déplacent séparément, sur fond blanc. Dans le GLB, changer la texture du nœud `oeil` change l'expression
+- Rappel : la prise USB pointe vers le haut, l'image doit être tournée sur le vrai écran
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : dessins d'écran de l'utilisateur

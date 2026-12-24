@@ -1,0 +1,11 @@
+partdown 3
+assembly "Bosqui" {
+  use tete = part("tete.part")
+  use masque = part("masque.part")
+  use ecran = part("ecran.part")
+  use bonnet = part("bonnet.part")
+  joint masque_pose = fixed(tete.repere, masque.repere, same_way: true)
+  joint ecran_pose = fixed(tete.repere, ecran.repere, same_way: true)
+  // Le bonnet se soulève
+  joint soulever = prismatic(tete.repere, bonnet.repere, same_way: true, limit: 0..60 mm, at: 0)
+}

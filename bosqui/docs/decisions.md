@@ -23,3 +23,6 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Cotes de la version 2 | Environ 92 × 90 × 82 mm, module Waveshare ESP32-S3-Touch-AMOLED-1.75 | Proposé, à valider par l'utilisateur | Claude, `modele-v2/` |
 | 2026-12-24 | Paupière | Dessinée à l'écran, pas imprimée, pour pouvoir cligner | Proposé | Claude, `modele-v2/` |
 | 2026-12-24 | Dépôt | Mis à jour à la fin de chaque demande | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Écran dans le modèle | Blanc uni. L'œil est une image posée dessus, plus une forme en volume | Validé par l'utilisateur | Commentaire sur le modèle |
+| 2026-12-24 | Cornes | Plus rondes, bout encore pointu, courbées l'une vers l'autre | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Hauteur | Environ 88 mm avec les nouvelles cornes, au lieu de 82 mm | Proposé | Claude, `modele-v3/` |

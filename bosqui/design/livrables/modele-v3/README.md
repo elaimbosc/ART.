@@ -1,4 +1,4 @@
-# Bosqui — modèle 3D, version 2
+# Bosqui — modèle 3D, version 3
 
 **Prototype jamais imprimé.** Ne pas considérer les ajustements comme confirmés.
 
@@ -8,16 +8,17 @@
 
 | Fichier | Usage |
 |---|---|
-| `bosqui-v2.glb` | Visualisation dans les apps. En mètres, Y vers le haut. Nœuds : `tete`, `masque`, `ecran`, `bonnet`, `regard`, `paupiere` |
+| `bosqui-v3.glb` | Visualisation dans les apps. En mètres, Y vers le haut. Nœuds : `tete`, `masque`, `ecran`, `bonnet`, `oeil`. Le nœud `oeil` porte l’image en texture |
 | `stl/tete.stl`, `stl/bonnet.stl`, `stl/masque.stl` | Pièces à imprimer, en mm, posées pour l'impression |
+| `oeil/*.png` | Images de l'écran, 466 × 466 px, à l'endroit : œil fatigué, œil ouvert, et calques `iris` et `paupiere` transparents pour animer |
 | `sources/*.part.txt`, `sources/main.asm.txt` | Géométrie source, au format Partdown |
-| `sources/gen2.py`, `sources/export_glb.py` | Scripts de génération. Leurs chemins sont ceux de l'espace de travail de Claude, à adapter |
+| `sources/export_glb.py`, `sources/oeil.py` | Scripts du GLB et de l’image de l’œil. Leurs chemins sont ceux de l'espace de travail de Claude, à adapter |
 
-`regard` et `paupiere` ne s'impriment pas : ils montrent l'image de l'écran. Pas de STEP : la tête et le bonnet sont des maillages, le format les laisserait de côté.
+L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP : la tête et le bonnet sont des maillages, le format les laisserait de côté.
 
 ## Cotes principales
 
-- Hors tout : environ 92 × 90 × 82 mm
+- Hors tout : environ 92 × 90 × 88 mm
 - Écran prévu : Waveshare ESP32-S3-Touch-AMOLED-1.75, image de 44 mm, vitre de 49 mm
 - Vis : 4 × M2 × 6
 - Haut-parleur séparé : plat, 30 × 20 × 5 mm au maximum
@@ -36,4 +37,4 @@
 - Température : laisser tourner 30 minutes sans le bonnet au premier essai
 - Micros dans la tête fermée
 - Épaisseur de l'écran derrière la vitre, simplifiée : mesurer la vraie pièce avant d'imprimer
-- Bords très minces en haut de la tête et dans le bonnet, cachés, qui peuvent s'imprimer mal
+- **À corriger avant d'imprimer** : un bord du bonnet s'amincit presque à zéro, au-dessus de l'œil, caché derrière le revers
