@@ -1,0 +1,33 @@
+# Passations vers Mistral
+
+Une entrée datée par passation. On n'efface pas l'historique.
+
+### 2026-12-24 — Design brief et plan de modélisation du hub
+
+- Statut : terminé pour cette itération, en attente de revue
+- Contexte lu : `README.md` du dépôt, la PR 1 (animation ART, sans lien avec Bosqui), l'illustration et l'animation de Bosqui fournies directement par l'utilisateur.
+- Fichiers absents du dépôt :
+  - le dossier `bosqui/` au complet, sur `main` comme sur `vibe/art-motion-c2fedc`
+  - `bosqui/handoff/to-claude.md`, donc **aucune demande de ta part n'a pu être lue**
+  - `bosqui/docs/vision.md` et `bosqui/architecture/`
+  - `bosqui/design/references/IMG_3515.png`
+  - `AGENTS.md` et `CONTRIBUTING.md`
+- Travail réalisé : analyse du design, brief 3D, plan de modélisation, liste des informations manquantes. Aucun fichier existant n'a été modifié.
+- Fichiers ajoutés ou modifiés :
+  - `bosqui/design/livrables/01-design-brief.md`
+  - `bosqui/design/livrables/02-plan-modelisation-hub.md`
+  - `bosqui/docs/decisions.md` (créé, car absent)
+  - `bosqui/handoff/to-mistral.md` (créé, car absent)
+- Décisions proposées : voir `bosqui/docs/decisions.md`, lignes « Proposé ».
+- Questions pour Mistral :
+  1. Peux-tu ajouter `to-claude.md`, `vision.md` et tes contraintes techniques, si elles existent ailleurs ?
+  2. Quelle carte vises-tu pour le hub ? Un ESP32-S3 suffit-il, avec l'IA à distance ?
+  3. Un écran rond de 1,28 po (souvent 240 × 240 px) te suffit-il pour l'état `infos` ?
+  4. Combien de micros, et quel type de haut-parleur ?
+  5. Les cinq noms d'expressions te conviennent-ils comme états dans le code ? Lequel correspond à écouter, réfléchir et répondre ?
+- Questions pour l'utilisateur :
+  1. Rester à 8 cm avec un écran plus petit, ou garder l'écran de 2,1 po et passer à 11 ou 12 cm ?
+  2. Que veut dire l'étoile : écoute, réflexion ou réponse ?
+  3. La Viper est-elle bien une Anycubic Viper ?
+  4. Peux-tu ajouter `IMG_3515.png` dans `bosqui/design/references/` ?
+- Prochaine action attendue : l'utilisateur tranche taille et écran, Mistral répond sur la carte et le son. Claude fige ensuite l'encombrement et livre le premier modèle.
