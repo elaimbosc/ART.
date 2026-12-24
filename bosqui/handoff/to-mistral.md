@@ -117,3 +117,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - À prévoir dans le code : mêmes noms et mêmes dimensions, il suffit de reprendre les nouvelles images
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : dessins d'écran de l'utilisateur
+
+### 2026-12-24 — Œil : iris agrandi, paupière lisse
+
+- Statut : terminé. Un logo BOSC gravé à l'arrière de la tête est en cours
+- Contexte lu : demandes de l'utilisateur
+- Travail réalisé : images de l'œil et texture du GLB refaites, gabarit d'écran réduit à un seul calque de dessin
+- Fichiers ajoutés ou modifiés : `modele-v4/oeil/`, `modele-v4/bosqui-v4.glb`, `gabarits-ecran/`, `01-design-brief.md`, `decisions.md`
+- À prévoir dans le code : l'iris touche presque le bord, garder un petit déplacement du regard, environ 1 à 2 mm, soit 10 à 20 px
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : Claude livre le logo gravé

@@ -30,3 +30,5 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Œil | Paupière qui pend au milieu, iris en U large, plus de blanc dessous | Validé par l'utilisateur | Dessin sur l'aperçu |
 | 2026-12-24 | Hauteur | Environ 81 mm, au lieu de 88 mm | Proposé | Claude, `modele-v4/` |
 | 2026-12-24 | Œil | Paupière presque droite et iris plus grand. Remplace la paupière qui pend | Validé par l'utilisateur | Dessin sur l'aperçu |
+| 2026-12-24 | Iris | Encore un peu plus grand | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Paupière | Lisse, d'une seule pièce, sans plis | Lecture de Claude d'une demande de l'utilisateur, à confirmer | Demande directe |

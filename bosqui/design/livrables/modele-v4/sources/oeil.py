@@ -7,7 +7,7 @@ R=21.88;rng=np.random.default_rng(4)
 stops=[(0,'0b0e14'),(.40,'141a25'),(.56,'222b3b'),(.68,'435069'),(.78,'8591a6'),(.88,'cfd5de'),(1,'ffffff')]
 rs=[a for a,_ in stops];cs=np.array([[int(c[i:i+2],16) for i in(0,2,4)] for _,c in stops],float)
 # Grand iris presque rond, coupe par une paupiere droite
-X,Y=x,y+2.6;A,B=18.6,16.9
+X,Y=x,y+2.6;A,B=20.4,18.4
 th=np.arctan2(Y/B,X/A);r=np.hypot(X/A,Y/B)
 f=rng.normal(size=720);f=gf(np.r_[f,f,f],2.2)[720:1440];f/=f.std()
 fib=np.interp((th+np.pi)/(2*np.pi)*720,np.arange(720),f,period=720)
@@ -18,7 +18,7 @@ img=white*ir/255
 g=gf(rng.normal(size=(n,n)),1.3*K);g/=g.std()
 edge=.75-.9*(np.abs(x)/21)**2  # paupiere presque droite, d'apres le trace de Laurent
 cv=lambda d,s:np.exp(-(((y-edge)-d*(1-.05*(x/20)**2))/s)**2)
-L=40+2.2*g+14*cv(.35,.35)-20*cv(1.95,.28)+12*cv(2.55,.35)-17*cv(4.25,.24)+10*cv(4.75,.35)-10*np.clip(((y-edge)-9)/14,0,1)
+L=40+2.2*g+9*cv(.35,.4)-10*np.clip(((y-edge)-9)/14,0,1)  # paupiere d'une seule piece, sans plis
 lid=np.stack([L,L,L*1.04],-1)
 m=np.clip((y-edge)*mm+.5,0,1)[...,None]
 sh=1-.55*np.exp(-np.clip(edge-y,0,None)/1.1)[...,None]
