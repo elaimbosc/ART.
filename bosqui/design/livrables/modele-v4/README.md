@@ -16,6 +16,8 @@
 | `stl/tete.stl`, `stl/bonnet.stl`, `stl/masque.stl` | Pièces à imprimer, en mm, posées pour l'impression |
 | `oeil/*.png` | Images de l'écran, 466 × 466 px, à l'endroit : œil fatigué, œil ouvert, et calques `iris` et `paupiere` transparents pour animer |
 | `oeil/reveil_466.png`, `oeil/plus_466.png`, `oeil/plus.svg` | Écran de réveil : image complète, calque transparent, et tracé vectoriel |
+| `oeil/veille_466.mp4`, `oeil/veille.json`, `oeil/paupiere_longue.png` | Animation de veille : boucle de 12 s, ses temps et positions, et paupière prolongée vers le haut pour fermer l'œil |
+| `apercu-veille.mp4` | La veille vue sur Bosqui |
 | `sources/*.part.txt`, `sources/main.asm.txt` | Géométrie source, au format Partdown |
 | `sources/export_glb.py`, `sources/oeil.py` | Scripts du GLB et de l’image de l’œil. Leurs chemins sont ceux de l'espace de travail de Claude, à adapter |
 

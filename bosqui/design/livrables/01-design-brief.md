@@ -15,7 +15,7 @@ Sources examinées : l'illustration de Bosqui (`IMG_3409.png`, vue 3/4 et deux c
 > - Écran **blanc** avec un seul grand iris noir bleuté aux bords flous, sans barres jaunes ni fond bleu
 > - Paupière noire lourde et lisse, sans plis, au bord presque droit. Très grand iris presque rond, coupé par la paupière : regard fatigué et vide
 >
-> Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement et l'heure restent des états proposés. **Au réveil**, l'écran montre un « + » noir sur fond blanc, celui du bouton « about » du site de l'utilisateur. Il remplace l'étoile.
+> Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement et l'heure restent des états proposés. **En veille**, l'œil fatigué regarde autour de lui et cligne, en boucle. **Au réveil**, l'écran montre un « + » noir sur fond blanc, celui du bouton « about » du site de l'utilisateur. Il remplace l'étoile.
 
 ## 1. Ce qu'est Bosqui
 

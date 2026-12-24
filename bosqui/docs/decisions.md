@@ -40,3 +40,5 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Réveil | « + » noir sur fond blanc, celui du bouton « about » de son site. Remplace l'étoile | Validé par l'utilisateur | Demande directe |
 | 2026-12-24 | Déroulé du réveil | Œil fermé et sombre, la paupière s'ouvre, le « + », puis l'œil fatigué | Proposé | Claude |
 | 2026-12-24 | Taille du « + » de réveil | 1,5 fois plus grand : 270 px au lieu de 180 | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Veille | L'œil regarde son environnement autour de lui | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Veille longue | Fermer l'œil après un moment sans activité, pour ménager l'écran | Proposé | Claude |
