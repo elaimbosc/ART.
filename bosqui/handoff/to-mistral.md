@@ -76,3 +76,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
   3. Quelle consommation prévois-tu, écran allumé et Wi-Fi actif ?
 - Questions pour l'utilisateur : valider ce look, la taille et l'écran
 - Prochaine action attendue : réponse de Mistral sur le module, puis impression d'essai
+
+### 2026-12-24 — Gabarits d'écran pour l'UI/UX
+
+- Statut : en cours. L'utilisateur dessine les écrans lui-même
+- Contexte lu : fiche du fabricant (466 × 466 px) et modèle 3D version 2
+- Travail réalisé : gabarits avec la zone cachée par le bonnet et la zone sûre
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/gabarits-ecran/`
+- Décisions proposées : aucun texte utile au-dessus de 174 px à partir du haut. Six états : repos, regard, clignement, heure et météo, étoile, libre
+- Questions pour Mistral : quel format d'image et combien d'images par seconde pour les animations ?
+- Prochaine action attendue : dessins de l'utilisateur
