@@ -127,3 +127,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - À prévoir dans le code : l'iris touche presque le bord, garder un petit déplacement du regard, environ 1 à 2 mm, soit 10 à 20 px
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : Claude livre le logo gravé
+
+### 2026-12-24 — Logo BOSC à l'arrière
+
+- Statut : terminé, couleur du logo à choisir
+- Contexte lu : demande de l'utilisateur et son fichier de logo
+- Travail réalisé : logo gravé en creux, fentes d'air déplacées dessous avec presque la même ouverture (146 mm² au lieu de 148)
+- Fichiers ajoutés ou modifiés : `modele-v4/` (tête, GLB, aperçus, sources, README), `decisions.md`
+- Effet sur le code : aucun
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : l'utilisateur choisit la couleur du logo et dessine ses écrans

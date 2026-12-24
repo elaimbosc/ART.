@@ -43,12 +43,14 @@ part "Tête" {
   frame tournevis = place(origin: [0, -24.231 mm, 34.936 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
   sketch acces_plan on tournevis { trous = repeat(circle(d: 5.2 mm), at: [[-20.800 mm, 17.200 mm], [20.800 mm, 17.200 mm], [-20.800 mm, -17.600 mm], [20.800 mm, -17.600 mm]]) }
   acces = cut(acces_plan, depth: 90 mm)
-  // Fentes arrière : le son sort, l'air frais entre
-  sketch fentes_plan on xz(-18 mm) { fentes = repeat(slot(from: [-11 mm, 0], to: [11 mm, 0], width: fente_h), at: [[0, 13.5 mm], [0, 17 mm], [0, 20.5 mm]]) }
+  // Fentes arrière, sous le logo : le son sort, l'air frais entre
+  sketch fentes_plan on xz(-18 mm) { fentes = slot(from: [-17.5 mm, 13 mm], to: [17.5 mm, 13 mm], width: fente_h) + repeat(slot(from: [-3.4 mm, 0], to: [3.4 mm, 0], width: fente_h), at: [[-13 mm, 4.9 mm], [13 mm, 4.9 mm], [-13 mm, 8.7 mm], [13 mm, 8.7 mm]]) }
   fentes = cut(fentes_plan, depth: 30 mm)
   // Passage du câble USB-C
   sketch cable_plan on xz(-18 mm) { cable = rect(14 mm, 7 mm, center: [0, 7 mm], corner: 3 mm) }
   cable = cut(cable_plan, depth: 30 mm)
+  // Logo BOSC gravé, 1 mm de creux qui suit l'arrondi
+  logo = cut(import: "logo_bosc.stl")
   // Deux rails tiennent le haut-parleur debout, face aux fentes
   sketch rails_plan on xy(2 mm) { rails = rect(31 mm, 1.8 mm, center: [0, 11.1 mm]) + rect(8 mm, 1.8 mm, center: [-11.5 mm, 18.9 mm]) + rect(8 mm, 1.8 mm, center: [11.5 mm, 18.9 mm]) }
   rails = extrude(rails_plan, 6 mm)
