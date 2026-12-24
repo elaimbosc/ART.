@@ -97,3 +97,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Rappel : la prise USB pointe vers le haut, l'image doit être tournée sur le vrai écran
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : dessins d'écran de l'utilisateur
+
+### 2026-12-24 — Modèle 3D version 4 et nouvel œil
+
+- Statut : terminé pour cette itération, prototype jamais imprimé
+- Contexte lu : deux tracés de l'utilisateur sur l'aperçu
+- Travail réalisé : oreilles de chat, paupière et iris redessinés. La version 4 remplace la version 3, gardée dans l'historique Git
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/modele-v4/`, `01-design-brief.md`, `02-plan-modelisation-hub.md`, `decisions.md`
+- À prévoir dans le code : reprendre les quatre images de `modele-v4/oeil/`, mêmes noms et mêmes dimensions
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : dessins d'écran de l'utilisateur

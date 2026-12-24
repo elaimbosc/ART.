@@ -26,3 +26,6 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Écran dans le modèle | Blanc uni. L'œil est une image posée dessus, plus une forme en volume | Validé par l'utilisateur | Commentaire sur le modèle |
 | 2026-12-24 | Cornes | Plus rondes, bout encore pointu, courbées l'une vers l'autre | Validé par l'utilisateur | Demande directe |
 | 2026-12-24 | Hauteur | Environ 88 mm avec les nouvelles cornes, au lieu de 82 mm | Proposé | Claude, `modele-v3/` |
+| 2026-12-24 | Oreilles | Oreilles de chat larges et basses, d'après le tracé de l'utilisateur. Remplacent les cornes convergentes | Validé par l'utilisateur | Dessin sur l'aperçu |
+| 2026-12-24 | Œil | Paupière qui pend au milieu, iris en U large, plus de blanc dessous | Validé par l'utilisateur | Dessin sur l'aperçu |
+| 2026-12-24 | Hauteur | Environ 81 mm, au lieu de 88 mm | Proposé | Claude, `modele-v4/` |

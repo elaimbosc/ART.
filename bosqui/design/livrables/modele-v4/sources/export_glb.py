@@ -38,7 +38,7 @@ W=o+R*np.outer(X,[1,0,0])+R*np.outer(Y,v);M=np.tile([0,-.970296,.241922],(129,1)
 k=np.arange(1,129);T=np.stack([0*k,k,k%128+1],1).ravel()
 rot=lambda v:np.stack([v[:,0],v[:,2],-v[:,1]],1).astype('<f4')
 at={'POSITION':add(rot(W)/np.float32(1000),34962,'VEC3',5126,True),'NORMAL':add(rot(M),34962,'VEC3',5126),'TEXCOORD_0':add(np.stack([.5+X/2,.5-Y/2],1).astype('<f4'),34962,'VEC2',5126)}
-mats.append({'name':'oeil','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.4},'emissiveTexture':{'index':0},'emissiveFactor':[.35]*3})
+mats.append({'name':'oeil','pbrMetallicRoughness':{'baseColorTexture':{'index':0},'metallicFactor':0,'roughnessFactor':.4}})
 meshes.append({'name':'oeil','primitives':[{'attributes':at,'indices':add(T.astype('<u4'),34963,'SCALAR',5125),'material':len(mats)-1}]});nodes.append({'name':'oeil','mesh':len(meshes)-1})
 buf+=b'\0'*(-len(buf)%4);img=open('oeil/oeil_fatigue_466.png','rb').read();views.append({'buffer':0,'byteOffset':len(buf),'byteLength':len(img)});buf+=img
 nodes.append({'name':'Bosqui','children':list(range(len(nodes)))})

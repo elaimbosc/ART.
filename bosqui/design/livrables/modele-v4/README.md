@@ -1,4 +1,4 @@
-# Bosqui — modèle 3D, version 3
+# Bosqui — modèle 3D, version 4
 
 **Prototype jamais imprimé.** Ne pas considérer les ajustements comme confirmés.
 
@@ -8,7 +8,7 @@
 
 | Fichier | Usage |
 |---|---|
-| `bosqui-v3.glb` | Visualisation dans les apps. En mètres, Y vers le haut. Nœuds : `tete`, `masque`, `ecran`, `bonnet`, `oeil`. Le nœud `oeil` porte l’image en texture |
+| `bosqui-v4.glb` | Visualisation dans les apps. En mètres, Y vers le haut. Nœuds : `tete`, `masque`, `ecran`, `bonnet`, `oeil`. Le nœud `oeil` porte l’image en texture |
 | `stl/tete.stl`, `stl/bonnet.stl`, `stl/masque.stl` | Pièces à imprimer, en mm, posées pour l'impression |
 | `oeil/*.png` | Images de l'écran, 466 × 466 px, à l'endroit : œil fatigué, œil ouvert, et calques `iris` et `paupiere` transparents pour animer |
 | `sources/*.part.txt`, `sources/main.asm.txt` | Géométrie source, au format Partdown |
@@ -18,7 +18,7 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 
 ## Cotes principales
 
-- Hors tout : environ 92 × 90 × 88 mm
+- Hors tout : environ 92 × 90 × 81 mm
 - Écran prévu : Waveshare ESP32-S3-Touch-AMOLED-1.75, image de 44 mm, vitre de 49 mm
 - Vis : 4 × M2 × 6
 - Haut-parleur séparé : plat, 30 × 20 × 5 mm au maximum
@@ -37,4 +37,4 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 - Température : laisser tourner 30 minutes sans le bonnet au premier essai
 - Micros dans la tête fermée
 - Épaisseur de l'écran derrière la vitre, simplifiée : mesurer la vraie pièce avant d'imprimer
-- **À corriger avant d'imprimer** : un bord du bonnet s'amincit presque à zéro, au-dessus de l'œil, caché derrière le revers
+- Petites arêtes vives à l'arrière du bonnet, où les fentes d'air croisent les rainures : le contrôle d'épaisseur y échoue, elles peuvent s'imprimer rugueuses. Le bord trop mince au-dessus de l'œil est corrigé

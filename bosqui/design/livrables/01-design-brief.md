@@ -10,10 +10,10 @@ Sources examinées : l'illustration de Bosqui (`IMG_3409.png`, vue 3/4 et deux c
 >
 > - Bonnet **rouge** côtelé, à la place de l'orange, avec un revers fait de **9 gros boudins** sur tout le tour
 > - Tête presque ronde, formes douces, inspirée de la rondeur des Memoji et de l'avatar Bosqui de l'utilisateur
-> - Petites cornes recourbées vers l'extérieur
+> - Oreilles de chat larges et rondes, dessus presque plat, pointe douce dans le coin extérieur
 > - Œil et écran nettement plus grands
 > - Écran **blanc** avec un seul grand iris noir bleuté aux bords flous, sans barres jaunes ni fond bleu
-> - Paupière noire lourde à moitié fermée : regard fatigué et vide
+> - Paupière noire lourde qui pend au milieu et remonte sur les côtés, iris en U large : regard fatigué et vide
 >
 > Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement, l'heure et l'étoile restent des états proposés.
 
