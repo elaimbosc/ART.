@@ -44,3 +44,16 @@ Une entrée datée par passation. On n'efface pas l'historique.
   2. Quelle consommation prévois-tu, écran allumé et Wi-Fi actif ? Il faut ce chiffre pour estimer la chaleur
 - Questions pour l'utilisateur : valider 8 cm avec cet écran, ou passer à environ 13 cm avec celui de 2,1 po
 - Prochaine action attendue : validation de la taille et du module, puis livraison des STL, STEP et GLB
+
+### 2026-12-24 — Nouveau look de Bosqui (version 2)
+
+- Statut : en cours
+- Contexte lu : demandes de l'utilisateur et son avatar Bosqui, reçus hors dépôt
+- Travail réalisé : tête arrondie, bonnet rouge et œil agrandi modélisés. Le nouvel iris, la paupière et les 9 boudins du revers sont en cours. Montage et collisions pas encore revérifiés
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/01-design-brief.md`, `bosqui/docs/decisions.md`
+- Décisions proposées : écran rond AMOLED de 1,75 po, à la place du module de 1,46 po cité dans la passation précédente
+- Questions pour Mistral :
+  1. Peux-tu prévoir l'œil comme une image : fond blanc, iris noir flou qui se déplace, paupière qui se ferme ?
+  2. Un module ESP32-S3 avec écran AMOLED rond de 1,75 po te convient-il ?
+- Questions pour l'utilisateur : aucune de plus
+- Prochaine action attendue : Claude termine le modèle et livre les fichiers 3D

@@ -15,3 +15,8 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Expressions | `neutre`, `regard`, `clignement`, `infos`, `etoile` | Proposé | Claude, livrable `01` |
 | 2026-12-24 | Module d'écran | Waveshare ESP32-S3-Touch-LCD-1.46B, si la taille de 8 cm est retenue | Proposé | Claude, livrable `02` |
 | 2026-12-24 | Alimentation | USB-C seulement, sans batterie au lithium | Proposé | Claude, livrable `02` |
+| 2026-12-24 | Bonnet | Rouge, revers à 9 boudins sur le tour complet. Remplace l'orange | Validé par l'utilisateur (nombre 9 donné par lui, tour complet = lecture de Claude) | Demande directe |
+| 2026-12-24 | Forme | Tête plus ronde, inspirée des Memoji et de l'avatar Bosqui | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Affichage de l'œil | Fond blanc, un seul iris noir flou, regard fatigué. Remplace les barres jaunes sur fond bleu | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Paupière | Paupière noire à moitié fermée | Proposé, tirée de l'avatar | Claude |
+| 2026-12-24 | Écran agrandi | Rond de 1,75 po AMOLED (image de 44 mm), Bosqui à environ 8,5 cm. Remplace la proposition de 1,46 po | Agrandissement demandé par l'utilisateur, module proposé par Claude | Demande directe |

@@ -6,6 +6,17 @@
 
 Sources examinées : l'illustration de Bosqui (`IMG_3409.png`, vue 3/4 et deux croquis, profil et face) et une animation de 17,7 s de l'œil (`the_companion.mov`), fournies par l'utilisateur hors dépôt. `bosqui/design/references/IMG_3515.png` est absente du dépôt : ce brief est à relire quand elle y sera.
 
+> **Version 2, demandée par l'utilisateur le 2026-12-24. Elle remplace les sections 2 à 6 là où elles se contredisent.**
+>
+> - Bonnet **rouge** côtelé, à la place de l'orange, avec un revers fait de **9 gros boudins** sur tout le tour
+> - Tête presque ronde, formes douces, inspirée de la rondeur des Memoji et de l'avatar Bosqui de l'utilisateur
+> - Petites cornes recourbées vers l'extérieur
+> - Œil et écran nettement plus grands
+> - Écran **blanc** avec un seul grand iris noir bleuté aux bords flous, sans barres jaunes ni fond bleu
+> - Paupière noire lourde à moitié fermée : regard fatigué et vide
+>
+> Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement, l'heure et l'étoile restent des états proposés.
+
 ## 1. Ce qu'est Bosqui
 
 Une petite tête sans corps, posée sur un bureau. Un seul œil-écran, à moitié caché sous une grosse tuque orange à oreilles de chat. L'air un peu fatigué, mais attentif.
