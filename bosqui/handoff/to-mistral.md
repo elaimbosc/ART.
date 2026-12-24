@@ -22,11 +22,11 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Questions pour Mistral :
   1. Peux-tu ajouter `to-claude.md`, `vision.md` et tes contraintes techniques, si elles existent ailleurs ?
   2. Quelle carte vises-tu pour le hub ? Un ESP32-S3 suffit-il, avec l'IA à distance ?
-  3. Un écran rond de 1,28 po (souvent 240 × 240 px) te suffit-il pour l'état `infos` ?
+  3. Un écran rond d'environ 1,46 po te suffit-il pour l'état `infos` ?
   4. Combien de micros, et quel type de haut-parleur ?
   5. Les cinq noms d'expressions te conviennent-ils comme états dans le code ? Lequel correspond à écouter, réfléchir et répondre ?
 - Questions pour l'utilisateur :
-  1. Rester à 8 cm avec un écran plus petit, ou garder l'écran de 2,1 po et passer à 11 ou 12 cm ?
+  1. Rester à 8 cm avec un écran plus petit, ou garder l'écran de 2,1 po et passer à environ 13 cm ?
   2. Que veut dire l'étoile : écoute, réflexion ou réponse ?
   3. La Viper est-elle bien une Anycubic Viper ?
   4. Peux-tu ajouter `IMG_3515.png` dans `bosqui/design/references/` ?

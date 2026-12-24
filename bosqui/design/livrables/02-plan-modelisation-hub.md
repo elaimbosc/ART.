@@ -8,16 +8,16 @@
 
 L'utilisateur a choisi une hauteur d'**environ 8 cm** et un écran **rond d'environ 2,1 po**.
 
-- 2,1 po de diagonale font 53 mm de diamètre d'image, sans compter le bord ni la carte du module.
+- 2,1 po de diagonale font 53 mm de diamètre d'image. La vitre du module envisagé ferait environ 75 mm, cote à vérifier sur le plan du fabricant.
 - Sur le croquis de face, l'ouverture de l'œil fait à peu près la moitié de la hauteur totale, soit autour de 39 mm pour 80 mm de haut.
 
 | Option | Effet |
 |---|---|
-| **A. Rester à environ 8 cm** (proposé) | Prendre un écran rond plus petit, par exemple 1,28 po (32 mm d'image) |
-| B. Garder l'écran de 2,1 po | Bosqui passe à environ 11 ou 12 cm de haut |
+| **A. Rester à environ 8 cm** (proposé) | Prendre un écran rond plus petit. L'étude de volume en loge un de 1,46 po (environ 37 mm d'image, vitre d'environ 45 mm) |
+| B. Garder l'écran de 2,1 po | Bosqui passe à environ 13 cm de haut |
 | C. Agrandir l'œil sur 8 cm | Les proportions du dessin sont perdues, déconseillé |
 
-Ce sont des estimations lues sur le croquis. Elles seront refaites avec le plan coté du module retenu.
+Ce sont des estimations tirées du croquis et de l'étude de volume. Elles seront refaites avec le plan coté du module retenu.
 
 ## 2. Pièces prévues
 
@@ -37,7 +37,7 @@ Ce sont des estimations lues sur le croquis. Elles seront refaites avec le plan 
 5. **Pièces d'essai** : l'anneau d'écran et l'emboîtement de la tuque, imprimés seuls.
 6. **Livraison** : STL et STEP pour l'impression, GLB pour les apps, sources du modèle.
 
-Une étude de volume est commencée. Elle sert à discuter et sera livrée dans une PR suivante.
+Une première étude de volume à 8 cm existe et est en correction : l'écran ne passe pas encore dans la tête, et l'accès aux vis, la place du câble USB et l'aération sont à revoir. Elle sert à discuter, ne doit pas être imprimée, et sera livrée dans une PR suivante.
 
 ## 4. Informations nécessaires avant de figer les dimensions
 
