@@ -13,3 +13,5 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Couleurs imprimées | Orange, blanc, noir. Le bleu et le jaune viennent de l'écran | Proposé | Claude, livrable `01` |
 | 2026-12-24 | Pièces mobiles et batterie | Aucune pour la première version | Proposé | Claude, livrable `02` |
 | 2026-12-24 | Expressions | `neutre`, `regard`, `clignement`, `infos`, `etoile` | Proposé | Claude, livrable `01` |
+| 2026-12-24 | Module d'écran | Waveshare ESP32-S3-Touch-LCD-1.46B, si la taille de 8 cm est retenue | Proposé | Claude, livrable `02` |
+| 2026-12-24 | Alimentation | USB-C seulement, sans batterie au lithium | Proposé | Claude, livrable `02` |

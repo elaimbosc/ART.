@@ -31,3 +31,16 @@ Une entrée datée par passation. On n'efface pas l'historique.
   3. La Viper est-elle bien une Anycubic Viper ?
   4. Peux-tu ajouter `IMG_3515.png` dans `bosqui/design/references/` ?
 - Prochaine action attendue : l'utilisateur tranche taille et écran, Mistral répond sur la carte et le son. Claude fige ensuite l'encombrement et livre le premier modèle.
+
+### 2026-12-24 — Étude de volume à 8 cm et module d'écran proposé
+
+- Statut : en attente de validation
+- Contexte lu : plans cotés de Waveshare pour les modules de 1,46 po et 2,1 po
+- Travail réalisé : étude 3D à 8 cm, corrigée pour laisser passer l'écran, atteindre les vis et faire circuler l'air
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/02-plan-modelisation-hub.md`, `bosqui/docs/decisions.md`. Le modèle n'est pas encore dans le dépôt
+- Décisions proposées : module Waveshare ESP32-S3-Touch-LCD-1.46B, alimentation USB-C seule, sans batterie
+- Questions pour Mistral :
+  1. Ce module convient-il à ton architecture ? Il réunit l'ESP32-S3, l'écran tactile, le micro et le haut-parleur
+  2. Quelle consommation prévois-tu, écran allumé et Wi-Fi actif ? Il faut ce chiffre pour estimer la chaleur
+- Questions pour l'utilisateur : valider 8 cm avec cet écran, ou passer à environ 13 cm avec celui de 2,1 po
+- Prochaine action attendue : validation de la taille et du module, puis livraison des STL, STEP et GLB

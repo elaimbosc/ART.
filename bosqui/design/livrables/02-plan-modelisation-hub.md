@@ -8,7 +8,7 @@
 
 L'utilisateur a choisi une hauteur d'**environ 8 cm** et un écran **rond d'environ 2,1 po**.
 
-- 2,1 po de diagonale font 53 mm de diamètre d'image. La vitre du module envisagé ferait environ 75 mm, cote à vérifier sur le plan du fabricant.
+- 2,1 po de diagonale font 53 mm de diamètre d'image. La vitre du module Waveshare de cette taille fait environ 75 mm sur le plan du fabricant.
 - Sur le croquis de face, l'ouverture de l'œil fait à peu près la moitié de la hauteur totale, soit autour de 39 mm pour 80 mm de haut.
 
 | Option | Effet |
@@ -37,7 +37,7 @@ Ce sont des estimations tirées du croquis et de l'étude de volume. Elles seron
 5. **Pièces d'essai** : l'anneau d'écran et l'emboîtement de la tuque, imprimés seuls.
 6. **Livraison** : STL et STEP pour l'impression, GLB pour les apps, sources du modèle.
 
-Une première étude de volume à 8 cm existe et est en correction : l'écran ne passe pas encore dans la tête, et l'accès aux vis, la place du câble USB et l'aération sont à revoir. Elle sert à discuter, ne doit pas être imprimée, et sera livrée dans une PR suivante.
+Une première étude de volume à 8 cm existe : tête, contour d'œil, tuque amovible, trois vis M2 × 6. Elle est construite autour du Waveshare ESP32-S3-Touch-LCD-1.46B (image de 37 mm, vitre de 44,8 mm, micro et haut-parleur à bord selon le fabricant). Elle passe un contrôle de collision à l'écran, mais n'a **jamais été imprimée**, et la chaleur n'est pas calculée. Elle reste une proposition et sera livrée dans une PR suivante, après validation de la taille.
 
 ## 4. Informations nécessaires avant de figer les dimensions
 
