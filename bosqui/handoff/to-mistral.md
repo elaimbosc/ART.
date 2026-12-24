@@ -107,3 +107,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - À prévoir dans le code : reprendre les quatre images de `modele-v4/oeil/`, mêmes noms et mêmes dimensions
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : dessins d'écran de l'utilisateur
+
+### 2026-12-24 — Œil retouché : paupière droite, iris plus grand
+
+- Statut : terminé
+- Contexte lu : tracé de l'utilisateur sur l'aperçu
+- Travail réalisé : les quatre images de l'œil et la texture du GLB sont refaites. Les pièces à imprimer ne changent pas
+- Fichiers ajoutés ou modifiés : `modele-v4/oeil/`, `modele-v4/bosqui-v4.glb`, `modele-v4/sources/oeil.py`, `01-design-brief.md`, `decisions.md`
+- À prévoir dans le code : mêmes noms et mêmes dimensions, il suffit de reprendre les nouvelles images
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : dessins d'écran de l'utilisateur

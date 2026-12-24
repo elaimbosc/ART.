@@ -13,7 +13,7 @@ Sources examinées : l'illustration de Bosqui (`IMG_3409.png`, vue 3/4 et deux c
 > - Oreilles de chat larges et rondes, dessus presque plat, pointe douce dans le coin extérieur
 > - Œil et écran nettement plus grands
 > - Écran **blanc** avec un seul grand iris noir bleuté aux bords flous, sans barres jaunes ni fond bleu
-> - Paupière noire lourde qui pend au milieu et remonte sur les côtés, iris en U large : regard fatigué et vide
+> - Paupière noire lourde au bord presque droit, grand iris presque rond coupé par la paupière : regard fatigué et vide
 >
 > Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement, l'heure et l'étoile restent des états proposés.
 
