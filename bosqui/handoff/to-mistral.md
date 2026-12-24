@@ -147,3 +147,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Effet sur le code : aucun
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : l'utilisateur choisit la couleur du logo et dessine ses écrans
+
+### 2026-12-24 — Logo arrière en blanc
+
+- Statut : terminé
+- Contexte lu : réponse de l'utilisateur
+- Travail réalisé : le logo reste en creux blanc, sans peinture. Le modèle ne change pas
+- Fichiers ajoutés ou modifiés : `modele-v4/apercu-arriere.png`, `modele-v4/README.md`, `decisions.md`
+- Effet sur le code : aucun
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : dessins d'écran de l'utilisateur

@@ -35,3 +35,4 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Logo | Logo « Bosc 2 » incrusté à l'arrière, sous le bonnet | Validé par l'utilisateur | Demande directe |
 | 2026-12-24 | Couleur du logo | Remplir le creux en noir pour qu'il se voie | Proposé | Claude, `modele-v4/` |
 | 2026-12-24 | Taille du logo | Bien plus petit : 14 mm de large au lieu de 32 | Réduction demandée par l'utilisateur, 14 mm choisi par Claude | Demande directe |
+| 2026-12-24 | Couleur du logo | Blanc, simple creux sans peinture. Remplace la proposition en noir | Validé par l'utilisateur | Réponse directe |

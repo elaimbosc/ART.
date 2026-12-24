@@ -4,7 +4,7 @@
 
 ![Aperçu](apercu.png)
 
-![Arrière, creux blanc actuel et option noire](apercu-arriere.png)
+![Arrière, logo en creux blanc](apercu-arriere.png)
 
 ## Contenu
 
