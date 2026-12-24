@@ -1,7 +1,7 @@
 import json,base64,numpy as np,cv2,triangle,trimesh
 from PIL import Image
 SRC='/tmp/claude-tool-results/1e35fa82-f426-529c-8beb-25375bf4a270/mcp-Google_Drive-blob-1798145009422-ee7kb2-d81b44c3.png'
-W=32.0;CZ=20.1;DEP=1.0
+W=14.0;CZ=20.0;DEP=0.6
 # surface exterieure arriere, ajustee sur le maillage
 d=json.load(open('x/built_v4.json'));b=[b for b in d['bodies'] if b['id'].endswith('#tete')][0];s=d['shapes'][b['shape']]
 f=lambda k:np.frombuffer(base64.b64decode(s[k]),'<f4').reshape(-1,3).astype(float)

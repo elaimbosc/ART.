@@ -49,7 +49,7 @@ part "Tête" {
   // Passage du câble USB-C
   sketch cable_plan on xz(-18 mm) { cable = rect(14 mm, 7 mm, center: [0, 7 mm], corner: 3 mm) }
   cable = cut(cable_plan, depth: 30 mm)
-  // Logo BOSC gravé, 1 mm de creux qui suit l'arrondi
+  // Petit logo BOSC gravé, 0,6 mm de creux qui suit l'arrondi
   logo = cut(import: "logo_bosc.stl")
   // Deux rails tiennent le haut-parleur debout, face aux fentes
   sketch rails_plan on xy(2 mm) { rails = rect(31 mm, 1.8 mm, center: [0, 11.1 mm]) + rect(8 mm, 1.8 mm, center: [-11.5 mm, 18.9 mm]) + rect(8 mm, 1.8 mm, center: [11.5 mm, 18.9 mm]) }

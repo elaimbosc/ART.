@@ -26,7 +26,7 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 - Haut-parleur séparé : plat, 30 × 20 × 5 mm au maximum
 - Fiche USB coudée : 15 mm de haut au maximum
 - Revers du bonnet : 9 boudins sur le tour, paramètre `cotes` de `bonnet.part.txt`
-- Logo BOSC gravé à l'arrière de la tête : 32 × 9,8 mm, 1 mm de creux, au moins 1,7 mm de paroi derrière
+- Logo BOSC gravé à l'arrière de la tête : 14 × 4,3 mm, 0,6 mm de creux, au moins 2 mm de paroi derrière
 - Environ 90 g de PLA, plus les supports
 
 ## Contrôlé
@@ -39,6 +39,6 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 - Impression réelle et ajustements
 - Température : laisser tourner 30 minutes sans le bonnet au premier essai
 - Micros dans la tête fermée, et son à travers les nouvelles fentes arrière
-- Le minuscule triangle entre le B et le O du logo disparaîtra sans doute à l'impression
+- Logo : le triangle entre le B et le O sera perdu avec une buse de 0,4 mm, et les deux trous du B risquent de se boucher
 - Épaisseur de l'écran derrière la vitre, simplifiée : mesurer la vraie pièce avant d'imprimer
 - Petites arêtes vives à l'arrière du bonnet, où les fentes d'air croisent les rainures : le contrôle d'épaisseur y échoue, elles peuvent s'imprimer rugueuses. Le bord trop mince au-dessus de l'œil est corrigé

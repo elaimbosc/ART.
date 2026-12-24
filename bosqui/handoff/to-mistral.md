@@ -137,3 +137,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Effet sur le code : aucun
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : l'utilisateur choisit la couleur du logo et dessine ses écrans
+
+### 2026-12-24 — Logo arrière réduit
+
+- Statut : terminé, couleur du logo à choisir
+- Contexte lu : demande de l'utilisateur
+- Travail réalisé : logo ramené à 14 × 4,3 mm, centré entre le bonnet et les fentes d'air
+- Fichiers ajoutés ou modifiés : `modele-v4/` (tête, GLB, aperçu arrière, sources, README), `decisions.md`
+- Effet sur le code : aucun
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : l'utilisateur choisit la couleur du logo et dessine ses écrans
