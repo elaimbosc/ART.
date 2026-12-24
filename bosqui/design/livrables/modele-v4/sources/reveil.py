@@ -1,6 +1,6 @@
 # Ecran de reveil : le + du site de Laurent, noir sur blanc, centre dans la zone visible sous le bonnet
 from PIL import Image,ImageDraw
-S=466;K=8;CX,CY,W=233,285,180
+S=466;K=8;CX,CY,W=233,292,270
 def plus(im,cx,cy,w,fill):
     d=ImageDraw.Draw(im);h,q=w/2,w/4
     d.rectangle([(cx-q)*K,(cy-h)*K,(cx+q)*K-1,(cy+h)*K-1],fill=fill);d.rectangle([(cx-h)*K,(cy-q)*K,(cx+h)*K-1,(cy+q)*K-1],fill=fill)

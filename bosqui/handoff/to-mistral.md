@@ -168,3 +168,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Questions pour Mistral :
   1. Qu'est-ce qui réveille Bosqui : le mot-clé, le toucher de l'écran, ou les deux ?
 - Prochaine action attendue : réponse de Mistral
+
+### 2026-12-24 — « + » de réveil agrandi
+
+- Statut : terminé
+- Contexte lu : demande de l'utilisateur
+- Travail réalisé : « + » agrandi 1,5 fois. Il fait 270 px, centré à 233, 292 px
+- Fichiers ajoutés ou modifiés : `modele-v4/oeil/plus_466.png`, `modele-v4/oeil/reveil_466.png`, `modele-v4/apercu-reveil.png`, `modele-v4/sources/reveil.py`, `decisions.md`
+- À prévoir dans le code : ces valeurs remplacent les 180 px et le centre 233, 285 px de la passation précédente
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : réponse de Mistral sur ce qui réveille Bosqui
