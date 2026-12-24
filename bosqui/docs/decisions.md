@@ -20,3 +20,6 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Affichage de l'œil | Fond blanc, un seul iris noir flou, regard fatigué. Remplace les barres jaunes sur fond bleu | Validé par l'utilisateur | Demande directe |
 | 2026-12-24 | Paupière | Paupière noire à moitié fermée | Proposé, tirée de l'avatar | Claude |
 | 2026-12-24 | Écran agrandi | Rond de 1,75 po AMOLED (image de 44 mm), Bosqui à environ 8,5 cm. Remplace la proposition de 1,46 po | Agrandissement demandé par l'utilisateur, module proposé par Claude | Demande directe |
+| 2026-12-24 | Cotes de la version 2 | Environ 92 × 90 × 82 mm, module Waveshare ESP32-S3-Touch-AMOLED-1.75 | Proposé, à valider par l'utilisateur | Claude, `modele-v2/` |
+| 2026-12-24 | Paupière | Dessinée à l'écran, pas imprimée, pour pouvoir cligner | Proposé | Claude, `modele-v2/` |
+| 2026-12-24 | Dépôt | Mis à jour à la fin de chaque demande | Validé par l'utilisateur | Demande directe |

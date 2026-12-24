@@ -6,6 +6,8 @@
 
 ## 1. Le conflit à régler en premier
 
+> **Mise à jour du 2026-12-24** : l'utilisateur a demandé un écran plus grand. La proposition est maintenant un écran de **1,75 po** (image de 44 mm) dans un Bosqui d'environ 82 mm de haut et 92 mm de large. Le texte ci-dessous garde le raisonnement d'origine.
+
 L'utilisateur a choisi une hauteur d'**environ 8 cm** et un écran **rond d'environ 2,1 po**.
 
 - 2,1 po de diagonale font 53 mm de diamètre d'image. La vitre du module Waveshare de cette taille fait environ 75 mm sur le plan du fabricant.
@@ -25,7 +27,7 @@ Ce sont des estimations tirées du croquis et de l'étude de volume. Elles seron
 |---|---|---|
 | Tête | Blanc | Coque creuse, porte tout le reste |
 | Contour de l'œil et cernes | Noir | Tient l'écran et cache son bord |
-| Tuque | Orange | Amovible, couvre le haut de l'écran |
+| Bonnet | Rouge | Amovible, couvre le haut de l'écran |
 | Fond ou panneau arrière | Blanc | Accès à la carte, passage USB-C, grille |
 
 ## 3. Étapes
@@ -37,7 +39,7 @@ Ce sont des estimations tirées du croquis et de l'étude de volume. Elles seron
 5. **Pièces d'essai** : l'anneau d'écran et l'emboîtement de la tuque, imprimés seuls.
 6. **Livraison** : STL et STEP pour l'impression, GLB pour les apps, sources du modèle.
 
-Une première étude de volume à 8 cm existe : tête, contour d'œil, tuque amovible, trois vis M2 × 6. Elle est construite autour du Waveshare ESP32-S3-Touch-LCD-1.46B (image de 37 mm, vitre de 44,8 mm, micro et haut-parleur à bord selon le fabricant). Elle passe un contrôle de collision à l'écran, mais n'a **jamais été imprimée**, et la chaleur n'est pas calculée. Elle reste une proposition et sera livrée dans une PR suivante, après validation de la taille.
+La **version 2** est livrée dans `modele-v2/` : environ 82 mm de haut, écran rond de 1,75 po, quatre vis M2 × 6. Elle remplace l'étude à 1,46 po. Elle n'a jamais été imprimée et la chaleur n'est pas calculée.
 
 ## 4. Informations nécessaires avant de figer les dimensions
 

@@ -57,3 +57,22 @@ Une entrée datée par passation. On n'efface pas l'historique.
   2. Un module ESP32-S3 avec écran AMOLED rond de 1,75 po te convient-il ?
 - Questions pour l'utilisateur : aucune de plus
 - Prochaine action attendue : Claude termine le modèle et livre les fichiers 3D
+
+### 2026-12-24 — Modèle 3D version 2 livré
+
+- Statut : terminé pour cette itération, prototype jamais imprimé
+- Contexte lu : dernières demandes de l'utilisateur, plan coté du fabricant pour l'écran de 1,75 po
+- Travail réalisé : tête ronde, bonnet rouge à 9 boudins, œil blanc à iris noir et paupière lourde
+- Fichiers ajoutés ou modifiés : dossier `bosqui/design/livrables/modele-v2/` (GLB, STL, sources, aperçu, README), `02-plan-modelisation-hub.md`, `decisions.md`
+- À prévoir dans le code :
+  - la prise USB de l'écran pointe vers le haut : **l'image doit être tournée** pour s'afficher à l'endroit
+  - l'image fait 44 mm, mais paupière mi-close, seule une bande d'environ 14 mm de haut reste visible, en bas
+  - la paupière et l'iris sont des images : ils peuvent bouger, cligner et s'ouvrir
+  - l'iris n'a ni pupille nette ni reflet, avec un bord flou
+- Décisions proposées : module Waveshare ESP32-S3-Touch-AMOLED-1.75, avec deux micros à bord et un haut-parleur séparé
+- Questions pour Mistral :
+  1. Ce module te convient-il ?
+  2. Pour afficher l'heure et la météo, la paupière doit-elle s'ouvrir d'abord ? C'est ce que je propose
+  3. Quelle consommation prévois-tu, écran allumé et Wi-Fi actif ?
+- Questions pour l'utilisateur : valider ce look, la taille et l'écran
+- Prochaine action attendue : réponse de Mistral sur le module, puis impression d'essai
