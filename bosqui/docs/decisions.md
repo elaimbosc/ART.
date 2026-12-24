@@ -36,3 +36,6 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Couleur du logo | Remplir le creux en noir pour qu'il se voie | Proposé | Claude, `modele-v4/` |
 | 2026-12-24 | Taille du logo | Bien plus petit : 14 mm de large au lieu de 32 | Réduction demandée par l'utilisateur, 14 mm choisi par Claude | Demande directe |
 | 2026-12-24 | Couleur du logo | Blanc, simple creux sans peinture. Remplace la proposition en noir | Validé par l'utilisateur | Réponse directe |
+| 2026-12-24 | Bonnet | Noir. Remplace le rouge | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Réveil | « + » noir sur fond blanc, celui du bouton « about » de son site. Remplace l'étoile | Validé par l'utilisateur | Demande directe |
+| 2026-12-24 | Déroulé du réveil | Œil fermé et sombre, la paupière s'ouvre, le « + », puis l'œil fatigué | Proposé | Claude |

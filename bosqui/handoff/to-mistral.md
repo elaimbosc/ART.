@@ -157,3 +157,14 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Effet sur le code : aucun
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : dessins d'écran de l'utilisateur
+
+### 2026-12-24 — Bonnet noir et écran de réveil
+
+- Statut : terminé
+- Contexte lu : demandes de l'utilisateur et son site elaimbosc.art
+- Travail réalisé : bonnet noir, écran de réveil avec le « + » de son site, redessiné d'après l'affichage du bouton « about »
+- Fichiers ajoutés ou modifiés : `modele-v4/` (`oeil/plus.svg`, `oeil/plus_466.png`, `oeil/reveil_466.png`, GLB, aperçus, sources, README), `01-design-brief.md`, `decisions.md`
+- À prévoir dans le code : nouvel état `reveil`, qui remplace `etoile`. Le « + » fait 180 px et son centre est à 233, 285 px, au milieu de la partie visible sous le bonnet
+- Questions pour Mistral :
+  1. Qu'est-ce qui réveille Bosqui : le mot-clé, le toucher de l'écran, ou les deux ?
+- Prochaine action attendue : réponse de Mistral

@@ -1,7 +1,7 @@
 partdown 3
 part "Bonnet" {
   material "PLA"
-  color "#c4172c"
+  color "#202022"
   made by print(walls: 3, infill: 10)
   or made by print(process: "SLS"), material "PA12"
   // why: neuf boudins choisis par l'utilisateur, dont un centré devant pour ne pas mettre de couture au-dessus de l'œil

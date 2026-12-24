@@ -8,14 +8,14 @@ Sources examinées : l'illustration de Bosqui (`IMG_3409.png`, vue 3/4 et deux c
 
 > **Version 2, demandée par l'utilisateur le 2026-12-24. Elle remplace les sections 2 à 6 là où elles se contredisent.**
 >
-> - Bonnet **rouge** côtelé, à la place de l'orange, avec un revers fait de **9 gros boudins** sur tout le tour
+> - Bonnet **noir** côtelé, à la place de l'orange puis du rouge, avec un revers fait de **9 gros boudins** sur tout le tour
 > - Tête presque ronde, formes douces, inspirée de la rondeur des Memoji et de l'avatar Bosqui de l'utilisateur
 > - Oreilles de chat larges et rondes, dessus presque plat, pointe douce dans le coin extérieur
 > - Œil et écran nettement plus grands
 > - Écran **blanc** avec un seul grand iris noir bleuté aux bords flous, sans barres jaunes ni fond bleu
 > - Paupière noire lourde et lisse, sans plis, au bord presque droit. Très grand iris presque rond, coupé par la paupière : regard fatigué et vide
 >
-> Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement, l'heure et l'étoile restent des états proposés.
+> Conséquence pour le code : les expressions de la section 4 sont à redessiner en iris noir sur fond blanc. Le déplacement du regard, le clignement et l'heure restent des états proposés. **Au réveil**, l'écran montre un « + » noir sur fond blanc, celui du bouton « about » du site de l'utilisateur. Il remplace l'étoile.
 
 ## 1. Ce qu'est Bosqui
 

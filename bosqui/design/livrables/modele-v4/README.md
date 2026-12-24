@@ -6,6 +6,8 @@
 
 ![Arrière, logo en creux blanc](apercu-arriere.png)
 
+![Réveil](apercu-reveil.png)
+
 ## Contenu
 
 | Fichier | Usage |
@@ -13,6 +15,7 @@
 | `bosqui-v4.glb` | Visualisation dans les apps. En mètres, Y vers le haut. Nœuds : `tete`, `masque`, `ecran`, `bonnet`, `oeil`. Le nœud `oeil` porte l’image en texture |
 | `stl/tete.stl`, `stl/bonnet.stl`, `stl/masque.stl` | Pièces à imprimer, en mm, posées pour l'impression |
 | `oeil/*.png` | Images de l'écran, 466 × 466 px, à l'endroit : œil fatigué, œil ouvert, et calques `iris` et `paupiere` transparents pour animer |
+| `oeil/reveil_466.png`, `oeil/plus_466.png`, `oeil/plus.svg` | Écran de réveil : image complète, calque transparent, et tracé vectoriel |
 | `sources/*.part.txt`, `sources/main.asm.txt` | Géométrie source, au format Partdown |
 | `sources/export_glb.py`, `sources/oeil.py` | Scripts du GLB et de l’image de l’œil. Leurs chemins sont ceux de l'espace de travail de Claude, à adapter |
 
