@@ -27,7 +27,7 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 
 ## Cotes principales
 
-- Hors tout : environ 94 × 86 × 81 mm
+- Hors tout : environ 93 × 86 × 81 mm
 - Écran prévu : Waveshare ESP32-S3-Touch-AMOLED-1.75, image de 44 mm, vitre de 49 mm
 - Vis : 4 × M2 × 6
 - Haut-parleur séparé : plat, 30 × 20 × 5 mm au maximum
@@ -38,7 +38,7 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 
 ## Contrôlé
 
-- Aucune collision pendant toute la levée du bonnet, jeu minimal de 0,47 mm
+- Aucune collision pendant toute la levée du bonnet, jeu minimal de 0,40 mm
 - Les trois STL sont des volumes fermés d'un seul tenant
 
 ## Pas contrôlé

@@ -43,3 +43,4 @@ Chaque ligne est soit **validé par l'utilisateur**, soit **proposé**. On ajout
 | 2026-12-24 | Veille | L'œil regarde son environnement autour de lui | Validé par l'utilisateur | Demande directe |
 | 2026-12-24 | Veille longue | Fermer l'œil après un moment sans activité, pour ménager l'écran | Proposé | Claude |
 | 2026-12-25 | Bonnet | Avant reculé et aplati : il dépasse de 6 mm devant l'œil au lieu de 15 | Demande de l'utilisateur, d'après son tracé | Commentaire sur le modèle |
+| 2026-12-25 | Avant du bonnet | Arrondi vu du dessus. Il dépasse de 4 mm devant l'œil au lieu de 6 | Demande de l'utilisateur, d'après son deuxième tracé, suivi en partie | Dessin sur le modèle |

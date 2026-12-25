@@ -201,3 +201,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - À prévoir dans le code : vu de 30° au-dessus, le bonnet cache 150 px en haut de l'écran, au lieu de 174. De face, toujours 130 px
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : réponses aux passations précédentes
+
+### 2026-12-25 — Avant du bonnet arrondi
+
+- Statut : terminé, forme à valider par l'utilisateur
+- Contexte lu : deuxième tracé de l'utilisateur, vu du dessus
+- Travail réalisé : coins avant retirés, avant arrondi et reculé de 2 mm. Entre le centre et les côtés, il reste 3 à 8 mm devant le tracé, car la tête et le contour de l'œil sont juste derrière
+- Fichiers ajoutés ou modifiés : `modele-v4/` (bonnet, GLB, aperçus, README), `gabarits-ecran/`, `decisions.md`
+- À prévoir dans le code : vu de 30° au-dessus, le bonnet cache 146 px en haut de l'écran. De face, toujours 130 px
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : validation de l'utilisateur
