@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "kind": "app",
+  "name": "bosqui",
+  "deployment": {
+    "organizationId": "8eed0b2f-9ba1-45c5-af21-3405376089ae",
+    "workspaceId": "b510714d-2ce8-4f8c-80af-12f1b8d33165"
+  },
+  "modules": [
+    {
+      "type": "app",
+      "name": "api",
+      "path": "apps/api",
+      "routes": [
+        {
+          "path": "/api"
+        }
+      ],
+      "port": 3000,
+      "serve": "server",
+      "runtime": "python",
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile.api",
+        "target": "api"
+      },
+      "dev": {
+        "startCommand": "bash ../../tools/uv.sh run --all-packages python -m api.dev",
+        "preStartCommands": [
+          "bash ../../tools/uv.sh run --all-packages python -m cli pre-start"
+        ]
+      },
+      "deploy": {
+        "startCommand": "uv run --frozen --no-dev --no-sync uvicorn api.main:app --host \"$HOST\" --port \"$PORT\" --proxy-headers --timeout-graceful-shutdown 20",
+        "preStartCommands": [
+          "uv run --frozen --no-dev --no-sync python -m cli pre-start"
+        ]
+      }
+    },
+    {
+      "type": "app",
+      "name": "web",
+      "path": "apps/web",
+      "routes": [
+        {
+          "path": "/"
+        }
+      ],
+      "port": 3001,
+      "serve": "static",
+      "runtime": "node",
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile.web",
+        "target": "runtime"
+      },
+      "dev": {
+        "startCommand": "bun run dev"
+      },
+      "deploy": {
+        "startCommand": "node .output/server/index.mjs"
+      }
+    }
+  ]
+}
