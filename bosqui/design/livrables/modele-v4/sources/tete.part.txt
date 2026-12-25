@@ -1,0 +1,59 @@
+partdown 3
+part "Tête" {
+  material "PLA"
+  color "#f1efeb"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param vis_d: length = 2.4 mm in 2.2..2.6 mm "Trous des vis de l'œil"
+  param fente_h: length = 2 mm in 1.5..2.5 mm "Hauteur des fentes du son"
+
+  // Boule douce avec un visage plat autour de l'œil, creusée d'un seul coup
+  coque = sculpt([
+    ball([0, 3 mm, 37 mm], d: [82 mm, 78 mm, 88 mm]),
+    ball([0, -1 mm, 24 mm], d: [77 mm, 70 mm, 56 mm], blend: 14 mm),
+    slab(circle(r: 32.60 mm), 16.40 mm, on: xz, at: [0, -21.295 mm, 32.658 mm], turn: [-14 deg, 0, 0], round: 7 mm, blend: 9 mm),
+    cut(group([
+      ball([0, 3 mm, 37 mm], d: [76.800 mm, 72.800 mm, 82.800 mm]),
+      ball([0, -1 mm, 24 mm], d: [71.800 mm, 64.800 mm, 50.800 mm], blend: 14 mm),
+      slab(circle(r: 30.00 mm), 18.00 mm, on: xz, at: [0, -18.190 mm, 31.883 mm], turn: [-14 deg, 0, 0], blend: 6 mm),
+      keep(slab(rect(260 mm, 260 mm), 120 mm, on: xz, at: [0, 33.987 mm, 20.420 mm], turn: [-14 deg, 0, 0])),
+      keep(slab(rect(200 mm, 200 mm), 100 mm, on: xy, at: [0, 0, 52.8 mm]))
+    ], blend: 0), blend: 0)
+  ], blend: 8 mm, detail: 0.45 mm)
+  // Base plate, pour tenir debout
+  base = cut(below: xy(0))
+  // Dessus ouvert, sous le bonnet
+  dessus = cut(above: xy(60 mm))
+  // Logement plat du contour noir
+  frame avant = place(origin: [0, -56.445 mm, 42.967 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch logement_plan on avant { contour = round(circle(r: 27.45 mm) + circle(r: 28.55 mm, center: [0, -2.2 mm]) + repeat(circle(r: 3.45 mm), at: [[-20.800 mm, 17.200 mm], [20.800 mm, 17.200 mm]]), 2 mm) }
+  logement = cut(logement_plan, depth: 30 mm)
+  // Front aplani, caché sous le revers du bonnet
+  sketch front_plan on avant { contour = rect(130 mm, 40 mm, center: [0, 30 mm]) }
+  front = cut(front_plan, depth: 28.4 mm)
+  // L'électronique passe ici ; le bord retient le verre
+  frame appui = place(origin: [0, -27.336 mm, 35.710 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch passage_plan on appui { contour = circle(d: 47.2 mm) + rect(11 mm, 8 mm, center: [0, 21.6 mm], corner: 1.5 mm) }
+  passage = cut(passage_plan, depth: 13 mm)
+  // Quatre vis M2 x 6 posées de l'intérieur
+  sketch vis_plan on appui { trous = repeat(circle(d: vis_d), at: [[-20.800 mm, 17.200 mm], [20.800 mm, 17.200 mm], [-20.800 mm, -17.600 mm], [20.800 mm, -17.600 mm]]) }
+  vis = cut(vis_plan, depth: 6 mm)
+  // Passages pour un tournevis droit
+  frame tournevis = place(origin: [0, -24.231 mm, 34.936 mm], z: [0, -0.970296, 0.241922], x: [1, 0, 0])
+  sketch acces_plan on tournevis { trous = repeat(circle(d: 5.2 mm), at: [[-20.800 mm, 17.200 mm], [20.800 mm, 17.200 mm], [-20.800 mm, -17.600 mm], [20.800 mm, -17.600 mm]]) }
+  acces = cut(acces_plan, depth: 90 mm)
+  // Fentes arrière, sous le logo : le son sort, l'air frais entre
+  sketch fentes_plan on xz(-18 mm) { fentes = slot(from: [-17.5 mm, 13 mm], to: [17.5 mm, 13 mm], width: fente_h) + repeat(slot(from: [-3.4 mm, 0], to: [3.4 mm, 0], width: fente_h), at: [[-13 mm, 4.9 mm], [13 mm, 4.9 mm], [-13 mm, 8.7 mm], [13 mm, 8.7 mm]]) }
+  fentes = cut(fentes_plan, depth: 30 mm)
+  // Passage du câble USB-C
+  sketch cable_plan on xz(-18 mm) { cable = rect(14 mm, 7 mm, center: [0, 7 mm], corner: 3 mm) }
+  cable = cut(cable_plan, depth: 30 mm)
+  // Petit logo BOSC gravé, 0,6 mm de creux qui suit l'arrondi
+  logo = cut(import: "logo_bosc.stl")
+  // Deux rails tiennent le haut-parleur debout, face aux fentes
+  sketch rails_plan on xy(2 mm) { rails = rect(31 mm, 1.8 mm, center: [0, 11.1 mm]) + rect(8 mm, 1.8 mm, center: [-11.5 mm, 18.9 mm]) + rect(8 mm, 1.8 mm, center: [11.5 mm, 18.9 mm]) }
+  rails = extrude(rails_plan, 6 mm)
+  frame repere = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

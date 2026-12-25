@@ -1,0 +1,75 @@
+{
+ "duree_s": 12.0,
+ "images_par_s": 30,
+ "regard": [
+  {
+   "debut_s": 0.9,
+   "duree_s": 0.16,
+   "x_px": -78,
+   "y_px": 4
+  },
+  {
+   "debut_s": 2.1,
+   "duree_s": 0.1,
+   "x_px": -62,
+   "y_px": 10
+  },
+  {
+   "debut_s": 3.2,
+   "duree_s": 0.22,
+   "x_px": 80,
+   "y_px": -4
+  },
+  {
+   "debut_s": 4.3,
+   "duree_s": 0.1,
+   "x_px": 66,
+   "y_px": 4
+  },
+  {
+   "debut_s": 5.3,
+   "duree_s": 0.2,
+   "x_px": 40,
+   "y_px": -34
+  },
+  {
+   "debut_s": 6.5,
+   "duree_s": 0.12,
+   "x_px": 52,
+   "y_px": -30
+  },
+  {
+   "debut_s": 7.4,
+   "duree_s": 0.24,
+   "x_px": -46,
+   "y_px": 30
+  },
+  {
+   "debut_s": 8.5,
+   "duree_s": 0.1,
+   "x_px": -34,
+   "y_px": 34
+  },
+  {
+   "debut_s": 9.6,
+   "duree_s": 0.22,
+   "x_px": 0,
+   "y_px": 0
+  }
+ ],
+ "clignements": [
+  {
+   "debut_s": 3.16,
+   "duree_s": 0.26
+  },
+  {
+   "debut_s": 7.36,
+   "duree_s": 0.28
+  },
+  {
+   "debut_s": 10.6,
+   "duree_s": 0.55
+  }
+ ],
+ "paupiere_suit_le_regard": 0.55
+}
