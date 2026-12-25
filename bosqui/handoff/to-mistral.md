@@ -211,3 +211,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - À prévoir dans le code : vu de 30° au-dessus, le bonnet cache 146 px en haut de l'écran. De face, toujours 130 px
 - Questions pour Mistral : aucune de plus
 - Prochaine action attendue : validation de l'utilisateur
+
+### 2026-12-25 — Budget des pièces
+
+- Statut : terminé, rien n'est acheté
+- Contexte lu : liste d'achats du modèle, prix en ligne au Canada
+- Travail réalisé : budget d'environ 167 $ tout compris, dans `bosqui/docs/budget.md`
+- Fichiers ajoutés ou modifiés : `bosqui/docs/budget.md`
+- Questions pour Mistral :
+  1. L'écran représente presque la moitié du coût des pièces : confirmes-tu ce module avant l'achat ?
+- Prochaine action attendue : confirmation de Mistral sur le module
