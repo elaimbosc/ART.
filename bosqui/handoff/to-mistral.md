@@ -191,3 +191,13 @@ Une entrée datée par passation. On n'efface pas l'historique.
   1. Peux-tu varier l'ordre et les pauses au hasard, pour éviter une boucle trop visible ?
   2. Au bout de combien de temps fermer l'œil ?
 - Prochaine action attendue : réponse de Mistral
+
+### 2026-12-25 — Bonnet reculé
+
+- Statut : terminé, prototype jamais imprimé
+- Contexte lu : commentaire et tracé de l'utilisateur sur le modèle
+- Travail réalisé : avant du bonnet reculé de 9 mm et aplati. Gabarits d'écran et aperçus refaits
+- Fichiers ajoutés ou modifiés : `modele-v4/` (bonnet, GLB, aperçus, README), `gabarits-ecran/`, `decisions.md`
+- À prévoir dans le code : vu de 30° au-dessus, le bonnet cache 150 px en haut de l'écran, au lieu de 174. De face, toujours 130 px
+- Questions pour Mistral : aucune de plus
+- Prochaine action attendue : réponses aux passations précédentes

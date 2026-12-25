@@ -8,6 +8,8 @@
 
 ![Réveil](apercu-reveil.png)
 
+![Profil](apercu-profil.png)
+
 ## Contenu
 
 | Fichier | Usage |
@@ -25,11 +27,11 @@ L’écran est blanc uni dans le modèle : l’œil est une image. Pas de STEP :
 
 ## Cotes principales
 
-- Hors tout : environ 92 × 90 × 81 mm
+- Hors tout : environ 94 × 86 × 81 mm
 - Écran prévu : Waveshare ESP32-S3-Touch-AMOLED-1.75, image de 44 mm, vitre de 49 mm
 - Vis : 4 × M2 × 6
 - Haut-parleur séparé : plat, 30 × 20 × 5 mm au maximum
-- Fiche USB coudée : 15 mm de haut au maximum
+- Fiche USB coudée : 12 mm de haut au maximum
 - Revers du bonnet : 9 boudins sur le tour, paramètre `cotes` de `bonnet.part.txt`
 - Logo BOSC gravé à l'arrière de la tête : 14 × 4,3 mm, 0,6 mm de creux, au moins 2 mm de paroi derrière
 - Environ 90 g de PLA, plus les supports
