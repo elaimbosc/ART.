@@ -221,3 +221,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Questions pour Mistral :
   1. L'écran représente presque la moitié du coût des pièces : confirmes-tu ce module avant l'achat ?
 - Prochaine action attendue : confirmation de Mistral sur le module
+
+### 2026-12-26 — Temps d'impression du bonnet
+
+- Statut : calculé, pas encore imprimé
+- Contexte lu : `bonnet.stl` du modèle v4, imprimante de l'utilisateur (Anycubic Vyper)
+- Travail réalisé : temps et réglages d'impression, environ 6 h 20 en couches de 0,20 mm
+- Fichiers ajoutés ou modifiés : `bosqui/docs/impression-bonnet.md`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : aucune de Mistral
