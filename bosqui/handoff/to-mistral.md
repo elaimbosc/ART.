@@ -239,3 +239,15 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/docs/impression-bonnet.md`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : premier essai d'impression par l'utilisateur
+
+### 2026-12-26 — Avatar animé
+
+- Statut : première version, à valider par l'utilisateur
+- Contexte lu : modèle v4, demande de l'utilisateur (tête flottante inspirée des Memoji, réactive, fluide, minimaliste)
+- Travail réalisé : personnage 3D web avec 11 humeurs, regard, toucher, caresse, sommeil et réveil
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Décisions proposées : utiliser `avatar.js` comme visage de l'application web ; l'IA commence sa réponse par une humeur entre crochets, par exemple `[ennuye]`, que l'interface retire avant d'afficher le texte
+- Questions pour Mistral :
+  1. Ce format d'humeur convient-il à ton moteur de conversation ?
+  2. Peux-tu brancher la mémoire de Bosqui sur l'avatar ? La page d'essai oublie tout à la fermeture.
+- Prochaine action attendue : avis de Mistral sur l'intégration

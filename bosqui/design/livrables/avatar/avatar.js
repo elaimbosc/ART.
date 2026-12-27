@@ -1,0 +1,209 @@
+// Bosqui, tête flottante. Tout le mouvement passe par des ressorts : on change une cible, le corps suit.
+// const b = new Bosqui(canvas); b.humeur('timide'); b.regarde(x, y); b.touche(); b.parle(true); b.dors();
+import * as THREE from 'three';
+import maille from './maille.js';
+
+// Pose de chaque humeur. paupiere : 0 ouverte, 1 fermée. oreilles : -1 tombantes, 1 dressées. bonnet : 1 enfoncé.
+export const HUMEURS = {
+  repos:   { paupiere: .47, oreilles: 0 },
+  timide:  { paupiere: .43, oreilles: -.8, lacet: -.42, tangage: .16, roulis: .07, gx: .5, gy: -.45, iris: .86, bonnet: 1, z: -9, y: -2 },
+  ennuye:  { paupiere: .60, oreilles: -.35, lacet: .3, tangage: -.05, roulis: -.12, gx: .75, gy: .3, y: -2 },
+  fatigue: { paupiere: .73, oreilles: -.75, tangage: .2, roulis: .06, gy: -.35, y: -4, bonnet: .4 },
+  curieux: { paupiere: .24, oreilles: .7, roulis: .17, tangage: -.03, iris: 1.06, z: 7, y: 1 },
+  pense:   { paupiere: .52, oreilles: .15, lacet: .2, tangage: -.13, roulis: -.08, gx: .55, gy: .7, iris: .92, pente: -.07 },
+  content: { paupiere: .30, bas: .62, oreilles: .5, roulis: .07, tangage: -.05, iris: 1.08, y: 2 },
+  agace:   { paupiere: .57, oreilles: -.25, pente: .2, tangage: .08, iris: .9 },
+  surpris: { paupiere: .03, oreilles: 1, iris: .74, tangage: -.09, y: 5, z: -3 },
+  boude:   { paupiere: .62, oreilles: -.5, lacet: Math.PI, tangage: .06, y: -2 },
+  dort:    { paupiere: 1, oreilles: -.9, tangage: .27, roulis: .1, y: -7, bonnet: .5 },
+};
+// raideur et amortissement de chaque ressort (amortissement 1 = aucun rebond)
+const R = { lacet: [38, .8], tangage: [46, .74], roulis: [34, .68], y: [30, .62], z: [36, .8], gx: [240, .95], gy: [240, .95],
+  paupiere: [170, 1], bas: [120, .95], pente: [90, 1], iris: [90, .7], oreilles: [120, .42], bonnet: [70, .7], ecrase: [210, .38], plus: [260, 1] };
+const NEUTRE = { iris: 1, ecrase: 1 };
+const alea = (a, b) => a + Math.random() * (b - a), borne = (v, a, b) => Math.min(b, Math.max(a, v));
+
+const OEIL_V = `varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const OEIL_F = `precision highp float;varying vec2 q;
+uniform vec2 regard;uniform float iris,paupiere,bas,pente,plus;
+vec3 h(float r,float g,float b){return vec3(r,g,b)/255.;}
+void main(){
+  vec2 p=q/21.88;float a=fwidth(p.x)*.9,d=length(p);
+  vec3 c=vec3(1.)-vec3(.018,.022,.028)*smoothstep(.55,1.,d);
+  // iris large et flou, comme sur l'écran du robot
+  vec2 e=regard*vec2(.36,.30)+vec2(0.,-.11);
+  vec2 k=(p-e)/(vec2(.93,.86)*iris*(1.-.12*regard*regard));
+  float r=length(k);
+  vec3 i=mix(h(11.,14.,20.),h(20.,26.,37.),smoothstep(0.,.4,r));
+  i=mix(i,h(34.,43.,59.),smoothstep(.4,.56,r));i=mix(i,h(67.,80.,105.),smoothstep(.53,.68,r));
+  i=mix(i,h(133.,145.,166.),smoothstep(.64,.78,r));i=mix(i,h(207.,213.,222.),smoothstep(.74,.88,r));i=mix(i,vec3(1.),smoothstep(.84,1.02,r));
+  c*=i;
+  // le + du réveil
+  vec2 u=abs(p);float t=.193,g=.58;float m=min(max(u.x-t,u.y-g),max(u.x-g,u.y-t));
+  vec3 cp=mix(vec3(.02),vec3(1.),smoothstep(-a,a,m));c=mix(c,cp,plus);
+  // paupières
+  float haut=mix(1.12,-1.12,paupiere)-.07*p.x*p.x*(1.-paupiere)+pente*p.x;
+  c*=1.-.42*exp(-max(haut-p.y,0.)/.07)*step(.02,paupiere);
+  vec3 l=h(41.,41.,44.)*(1.05+.28*exp(-abs(p.y-haut)/.05)-.3*smoothstep(.1,1.2,p.y-haut));
+  c=mix(c,l,smoothstep(-a,a,p.y-haut));
+  float b=mix(-1.3,-.42,bas)+.42*bas*(1.-p.x*p.x);
+  c=mix(c,h(41.,41.,44.)*1.02,smoothstep(-a,a,b-p.y)*step(.01,bas));
+  c=mix(c,vec3(.022),smoothstep(1.-a,1.+a,d));
+  gl_FragColor=vec4(c,1.);
+}`;
+
+function geo(o) {
+  const lit = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+  const g = new THREE.BufferGeometry(), p = lit(o.p, Int16Array);
+  g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(p, v => v / 250), 3));
+  if (o.n) g.setAttribute('normal', new THREE.BufferAttribute(lit(o.n, Int8Array), 3, true));
+  g.setIndex(new THREE.BufferAttribute(lit(o.i, Uint16Array), 1));
+  return g;
+}
+
+export class Bosqui {
+  constructor(canvas, { calme = matchMedia('(prefers-reduced-motion:reduce)').matches, vivant = true } = {}) {
+    this.c = canvas; this.calme = calme; this.vivant = vivant; this.t = 0; this.nom = 'repos'; this.fin = 0; this.dernier = 0;
+    this.v = {}; this.d = {}; this.cible = {};
+    for (const k in R) { this.v[k] = k === 'paupiere' ? 1 : NEUTRE[k] ?? 0; this.d[k] = 0; }
+    this.oeil = { x: 0, y: 0, jusque: 0 }; this.saut = { x: 0, y: 0, a: 1 }; this.cligne = { a: 1.6, t: -1 }; this.tic = { a: 4, c: 1, v: 0 };
+    this.soupir = 14; this.somme = 24; this.piques = []; this.caresse = 0; this.bavard = 0; this.lag = { a: 0, b: 0 }; this.ecoute = {};
+    this.scene();
+    this.o = new ResizeObserver(() => this.taille()); this.o.observe(canvas); this.taille();
+    let avant = 0;
+    const boucle = ms => { this.raf = requestAnimationFrame(boucle); const dt = Math.min((ms - avant) / 1000, .05); avant = ms; if (dt > 0) this.pas(dt); };
+    this.raf = requestAnimationFrame(boucle);
+  }
+  on(nom, f) { (this.ecoute[nom] ??= []).push(f); return this; }
+  dit(nom, x) { this.ecoute[nom]?.forEach(f => f(x)); }
+
+  scene() {
+    const r = this.r = new THREE.WebGLRenderer({ canvas: this.c, antialias: true, alpha: true, powerPreference: 'low-power' });
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.16;
+    const s = this.s = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(22, 1, 50, 1500);
+    // Studio doux : grands panneaux lumineux, reflets larges
+    const e = new THREE.Scene(); e.background = new THREE.Color(.42, .42, .43);
+    const pan = (x, y, z, w, h, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i, i), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+    pan(-3, 5, 4, 5, 4, 5); pan(6, 2, 1, 2.5, 6, 3); pan(-6, 1, -3, 2, 6, 4); pan(4, 4, -5, 5, 3, 5); pan(0, -5, 0, 9, 9, .55);
+    const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(e, .035).texture; pm.dispose();
+    const cle = new THREE.DirectionalLight(0xfff6ea, 1.5); cle.position.set(-120, 220, 200); s.add(cle);
+    const dos = new THREE.DirectionalLight(0xffffff, 1.6); dos.position.set(140, 90, -180); s.add(dos);
+
+    const P = o => new THREE.MeshPhysicalMaterial(o);
+    this.corps = new THREE.Group(); s.add(this.corps);
+    const tete = geo(maille.tete), q = tete.attributes.position, teinte = new Float32Array(q.count * 3).fill(1);
+    for (let i = 0; i < q.count; i++) if (q.getY(i) > 10 && q.getZ(i) < 8 || q.getY(i) > 20) teinte.fill(.01, i * 3, i * 3 + 3); // sous le bonnet, invisible par les aérations
+    tete.setAttribute('color', new THREE.BufferAttribute(teinte, 3));
+    this.corps.add(new THREE.Mesh(tete, P({ vertexColors: true, color: 0xf3f0eb, roughness: .46, clearcoat: .3, clearcoatRoughness: .5, envMapIntensity: .9 })));
+    this.corps.add(new THREE.Mesh(geo(maille.masque), P({ color: 0x0b0b0d, roughness: .3, clearcoat: .7, clearcoatRoughness: .25, envMapIntensity: .8 })));
+    const l = geo(maille.logo); l.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(maille.logo.uv), 2));
+    const im = new THREE.TextureLoader().load(maille.logo.img); im.anisotropy = 8;
+    this.corps.add(new THREE.Mesh(l, new THREE.MeshBasicMaterial({ map: im, transparent: true, opacity: .2, depthWrite: false, toneMapped: false })));
+    const laine = P({ color: 0x121215, roughness: .72, sheen: 1, sheenRoughness: .5, sheenColor: new THREE.Color(.16, .16, .18), envMapIntensity: .95 });
+    this.uO = { value: new THREE.Vector2() };
+    laine.onBeforeCompile = m => {
+      m.uniforms.uO = this.uO;
+      const plie = `float cote=position.x<0.?-1.:1.;float poids=smoothstep(22.,40.,abs(position.x))*smoothstep(20.,40.,position.y);
+        float ang=(cote<0.?uO.x:uO.y)*poids*cote;float ca=cos(ang),sa=sin(ang);mat2 tour=mat2(ca,sa,-sa,ca);`;
+      m.vertexShader = 'uniform vec2 uO;\n' + m.vertexShader
+        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${plie}objectNormal.xy=tour*objectNormal.xy;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvec2 pivot=vec2(cote*28.,24.);transformed.xy=tour*(transformed.xy-pivot)+pivot;`);
+    };
+    this.bonnet = new THREE.Group(); this.bonnet.add(new THREE.Mesh(geo(maille.bonnet), laine)); this.corps.add(this.bonnet);
+    this.u = { regard: { value: new THREE.Vector2() }, iris: { value: 1 }, paupiere: { value: 1 }, bas: { value: 0 }, pente: { value: 0 }, plus: { value: 0 } };
+    const oeil = new THREE.Mesh(new THREE.CircleGeometry(24.2, 96), new THREE.ShaderMaterial({ vertexShader: OEIL_V, fragmentShader: OEIL_F, uniforms: this.u, toneMapped: false }));
+    oeil.position.set(0, -3.95 + .1, 32.7 + .4); oeil.rotation.x = -.2443; this.corps.add(oeil);
+    // Ombre au sol
+    this.uS = { value: .3 };
+    this.sol = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { f: this.uS },
+      vertexShader: 'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying vec2 q;uniform float f;void main(){float d=max(0.,1.-length(q));gl_FragColor=vec4(0.,0.,0.,f*d*d*(3.-2.*d));}' }));
+    this.sol.rotation.x = -Math.PI / 2; this.sol.position.y = -73; s.add(this.sol);
+    this.rayon = new THREE.Raycaster();
+  }
+  taille() {
+    const w = this.c.clientWidth, h = this.c.clientHeight; if (!w || !h) return;
+    this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h, false);
+    this.cam.aspect = w / h; const t = Math.tan(Math.PI * 11 / 180), dist = Math.max(168 / 2 / t, 136 / 2 / t / this.cam.aspect);
+    this.cam.position.set(0, 14, dist); this.cam.lookAt(0, -12, 0); this.cam.updateProjectionMatrix();
+  }
+
+  // --- Ce qu'on lui demande ---
+  humeur(nom, duree = 0) {
+    if (!HUMEURS[nom]) return; const avant = this.nom; this.nom = nom; this.fin = duree ? this.t + duree : 0; this.vif();
+    if (nom === 'surpris') this.d.ecrase += 2.4; if (nom === 'content') this.d.y += 60;
+    if (avant !== nom) { if (nom !== 'dort') this.cligne.a = Math.min(this.cligne.a, this.t + .05); this.dit('humeur', nom); }
+  }
+  vif() { this.dernier = this.t; this.somme = Math.max(this.somme, this.t + alea(16, 26)); }
+  regarde(x, y, duree = 1.6) { this.oeil = { x: borne(x, -1.3, 1.3), y: borne(y, -1.3, 1.3), jusque: this.t + duree }; if (this.nom !== 'dort') this.dernier = this.t; }
+  parle(oui) { this.bouche = oui; if (oui) this.vif(); }
+  dors() { this.humeur('dort'); }
+  reveille() { this.v.plus = 1; this.d.plus = 0; this.finPlus = this.t + .85; this.humeur('surpris', 1.1); this.suite = ['timide', 2.6]; this.dit('reveil'); }
+  touche(cote = 0) {
+    if (this.nom === 'dort') return this.reveille();
+    this.vif(); this.d.ecrase -= 3.2; this.d.lacet -= cote * 3.4; this.d.roulis -= cote * 2.2; this.d.y -= 30; this.d.oreilles += 9; this.cligne.a = this.t;
+    if (this.nom === 'boude') return;
+    this.piques = this.piques.filter(t => this.t - t < 5).concat(this.t); const n = this.piques.length;
+    if (n >= 5) { this.piques = []; this.humeur('boude', 4.2); this.suite = ['timide', 2.4]; }
+    else if (n >= 3) this.humeur('agace', 2.4); else { this.humeur('timide', 2.4); }
+    this.dit('touche', n);
+  }
+  caresser() { if (this.nom === 'dort') return; this.caresse = this.t + .55; if (this.nom !== 'content') { this.humeur('content', 1.6); this.dit('caresse'); } else this.fin = this.t + 1.6; this.dernier = this.t; }
+  surTete(px, py) { this.rayon.setFromCamera(new THREE.Vector2(px, py), this.cam); return this.rayon.intersectObject(this.corps, true).length > 0; }
+  centre() { const p = this.corps.position.clone().project(this.cam); return [(p.x + 1) / 2 * this.c.clientWidth, (1 - p.y) / 2 * this.c.clientHeight]; }
+
+  // --- Sa vie à lui ---
+  vie() {
+    const t = this.t;
+    if (this.fin && t > this.fin) { this.fin = 0; const s = this.suite; this.suite = null; s ? this.humeur(...s) : (this.nom = 'repos', this.dit('humeur', 'repos')); }
+    if (this.nom === 'dort' || !this.vivant) return;
+    const seul = t - this.dernier, libre = this.nom === 'repos' && !this.bouche;
+    if (libre && seul > 55) return this.dors();
+    if (t > this.saut.a) { const loin = Math.random() < .4; this.saut = { x: alea(-1, 1) * (loin ? 1 : .35), y: alea(-.55, .6) * (loin ? 1 : .4), a: t + alea(.9, 3.4) }; }
+    if (libre && t > this.soupir) { this.soupir = t + alea(15, 28); this.d.ecrase += 1.1; this.d.y += 26; const k = Math.random();
+      if (seul > 6) { const d = this.dernier; this.humeur(k < .6 ? 'ennuye' : 'fatigue', alea(3, 5)); this.dernier = d; } }
+    if (libre && t > this.somme && seul > 12) { this.somme = t + alea(20, 34); this.pique = t; }   // il pique du nez
+  }
+  pas(dt) {
+    this.t += dt; const t = this.t; this.vie();
+    const h = HUMEURS[this.nom], c = this.cible, dort = this.nom === 'dort';
+    for (const k in R) c[k] = h[k] ?? NEUTRE[k] ?? 0;
+    // Regard : l'œil part d'abord, la tête suit
+    if (!dort) {
+      const suit = t < this.oeil.jusque && this.nom !== 'boude', a = suit ? this.oeil : this.saut, fuite = this.nom === 'timide' ? .35 : this.nom === 'pense' ? .2 : 1;
+      c.gx = borne(c.gx + a.x * fuite, -1, 1); c.gy = borne(c.gy + a.y * fuite, -1, 1);
+      const f = suit ? .46 * fuite : .16 * fuite; if (this.nom !== 'boude') { c.lacet += a.x * f; c.tangage -= a.y * f * .62; c.roulis -= a.x * f * .12; }
+      c.paupiere -= borne(a.y * fuite, -.6, .8) * .10;
+    }
+    // Clignement
+    if (t > this.cligne.a) { this.cligne.t = t; this.cligne.a = t + (Math.random() < .16 ? .34 : alea(2.2, 6.2)); this.cligne.d = this.nom === 'fatigue' || this.nom === 'ennuye' ? .42 : .24; }
+    const cl = (t - this.cligne.t) / this.cligne.d, ferme = cl > 0 && cl < 1 && !dort ? (cl < .36 ? cl / .36 : 1 - (cl - .36) / .64) : 0;
+    // Micro-sommeil : la tête tombe, puis sursaute
+    if (this.pique) { const u = t - this.pique; if (u < 3.2) { const k = u / 3.2; c.paupiere += (1 - c.paupiere) * Math.min(1, k * 1.5); c.tangage += .34 * k * k; c.y -= 7 * k * k; c.oreilles -= .8 * k; }
+      else { this.pique = 0; const d = this.dernier; this.humeur('surpris', .5); this.suite = ['timide', 1.8]; this.dernier = d; this.d.y += 70; } }
+    if (t < this.caresse) { c.roulis += Math.sin(t * 5) * .06; c.paupiere += .22; c.bas += .2; c.oreilles -= .5; }
+    if (this.bouche) { this.bavard += (.5 + .5 * Math.sin(t * 11) * Math.sin(t * 6.3) - this.bavard) * .3; c.tangage += (this.bavard - .5) * .07; c.y += this.bavard * 1.6; c.iris += (this.bavard - .5) * .08; c.ecrase += (this.bavard - .5) * .035; }
+    c.plus = t < (this.finPlus || 0) ? 1 : 0; if (c.plus) { c.paupiere = 0; c.bas = 0; }
+    if (t > this.tic.a) { this.tic = { a: t + alea(3, 9), c: Math.random() < .5 ? 0 : 1, v: 1 }; } this.tic.v *= Math.exp(-dt * 9);
+
+    // Ressorts, par petits pas pour rester stable
+    const n = Math.ceil(dt / .008), e = dt / n;
+    for (let i = 0; i < n; i++) for (const k in R) { const [r, z] = R[k], w = Math.sqrt(r); this.d[k] += (r * (c[k] - this.v[k]) - 2 * z * w * this.d[k]) * e; this.v[k] += this.d[k] * e; }
+
+    // Pose
+    const v = this.v, g = this.calme ? 0 : 1, lent = dort ? .62 : 1;
+    this.ph = (this.ph || 0) + dt * lent; const p = this.ph, flotte = (Math.sin(p * 1.45) * 3 + Math.sin(p * .83 + 1) * 1.3) * g, souffle = Math.sin(p * 1.45 + .9) * (dort ? .016 : .007) * g;
+    const B = this.corps; B.position.set(Math.sin(p * .61) * 1.6 * g + v.lacet * (Math.abs(v.lacet) < 1 ? 5 : 0), v.y + flotte, v.z);
+    B.rotation.set(v.tangage + Math.sin(p * .97) * .018 * g, v.lacet + Math.sin(p * .53) * .03 * g, v.roulis + Math.sin(p * .71 + 2) * .024 * g, 'YXZ');
+    const q = borne(v.ecrase + souffle, .8, 1.2); B.scale.set(1 / Math.sqrt(q), q, 1 / Math.sqrt(q));
+    this.lag.a += (borne(-this.d.lacet * .035, -.09, .09) - this.lag.a) * Math.min(1, dt * 12); this.lag.b += (borne(-this.d.tangage * .03, -.05, .05) - this.lag.b) * Math.min(1, dt * 12);
+    this.bonnet.rotation.set(-.085 + v.bonnet * .1 + this.lag.b, this.lag.a, 0); this.bonnet.position.y = .8 - v.bonnet * .8 + borne(-this.d.y * .012, -.4, 1.6);
+    const o = -v.oreilles * (v.oreilles < 0 ? .95 : .3) + borne(this.d.y * .004, -.2, .2), ti = this.tic.v * Math.sin(t * 46) * .12 * g;
+    this.uO.value.set(-(o + (this.tic.c ? 0 : ti)), -(o + (this.tic.c ? ti : 0)));
+    const U = this.u; U.regard.value.set(v.gx, v.gy); U.iris.value = v.iris; U.bas.value = borne(v.bas, 0, 1); U.pente.value = v.pente; U.plus.value = borne(v.plus, 0, 1);
+    U.paupiere.value = borne(v.paupiere + (1 - v.paupiere) * (ferme * ferme * (3 - 2 * ferme)), 0, 1);
+    const ht = B.position.y; this.sol.scale.set(47 + ht * .5, 17 + ht * .2, 1).setZ(1); this.uS.value = borne(.34 - ht * .008, .12, .5);
+    this.r.render(this.s, this.cam);
+  }
+  arrete() { cancelAnimationFrame(this.raf); this.o.disconnect(); this.r.dispose(); }
+}

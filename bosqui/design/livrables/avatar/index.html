@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bosqui avatar</title>
+<meta name="claude:search" content="Un compagnon virtuel en 3D : une petite tête blanche flottante avec un œil rond et un bonnet noir à oreilles de chat. Il suit le doigt du regard, réagit aux touches et aux caresses, s'endort, se réveille et répond quand on lui écrit. Fond gris clair très épuré. Avatar, mascotte, agent virtuel, tête flottante animée.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e3e0db,#4a4846);--ink:light-dark(#161618,#f6f4f0);--doux:light-dark(#5b5853,#cfcbc4);--champ:light-dark(#fff,#2b2a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;display:grid;grid-template-rows:minmax(0,1fr) auto}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+#scene:active{cursor:grabbing}
+#bas{display:grid;gap:14px;justify-items:center;padding:0 16px max(18px,env(safe-area-inset-bottom))}
+#mots{margin:0;min-height:3em;max-width:32ch;font-size:clamp(19px,5vw,23px);line-height:1.35;text-align:center;text-wrap:balance;max-height:32vh;overflow-y:auto;transition:opacity .35s}
+#mots.vide{opacity:0}
+form{display:flex;gap:8px;width:min(100%,440px)}
+input{flex:1;height:50px;border:0;border-radius:25px;padding:0 20px;font:inherit;background:var(--champ);color:inherit}
+input::placeholder{color:var(--doux);opacity:1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+form button{width:50px;height:50px;border-radius:25px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+form button:disabled{opacity:.35}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#humeurs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;max-width:440px}
+#humeurs button{padding:0 10px;font-size:15px;color:var(--doux)}
+#humeurs button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+claude-share{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:2}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<claude-share></claude-share>
+<div id="scene" role="img" aria-label="Bosqui, petite tête blanche flottante avec un œil rond et un bonnet noir à oreilles"><canvas id="toile"></canvas></div>
+<div id="bas">
+  <p id="mots" aria-live="polite">Il arrive…</p>
+  <form id="parler" hidden><input id="texte" autocomplete="off" maxlength="600" enterkeyhint="send" aria-label="Écrire à Bosqui" placeholder="Écris-lui"><button id="envoi" aria-label="Envoyer" disabled><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5v-13M4.5 9 10 3.5 15.5 9"/></svg></button></form>
+  <div id="humeurs" role="group" aria-label="Choisir une humeur"></div>
+</div>
+<script type="module">
+const $ = i => document.getElementById(i), mots = $('mots'), scene = $('scene'), texte = $('texte');
+let b, attente = 0, efface;
+const ecrit = (s, duree = 0) => { clearTimeout(efface); mots.textContent = s; mots.classList.toggle('vide', !s); if (duree) efface = setTimeout(() => mots.classList.add('vide'), duree); };
+const un = l => l[Math.random() * l.length | 0];
+
+try {
+  const { Bosqui } = await import('./avatar.js');
+  b = new Bosqui($('toile')); window.bosqui = b;
+} catch (e) { console.error(e); ecrit("La 3D n'a pas pu démarrer sur cet appareil."); }
+
+if (b) {
+  ecrit(''); b.reveille();
+  // Il réagit
+  b.on('touche', n => { if (!attente) ecrit(n >= 5 ? '…' : n >= 3 ? un(['Arrête.', "C'est bon, là.", 'Sérieux.']) : un(['Hé.', 'Oh.', 'Hm ?', 'Doucement.']), 1700); });
+  b.on('caresse', () => { if (!attente) ecrit(un(['Mmh.', '…ok.', "C'est pas désagréable."]), 1900); });
+  b.on('reveil', () => setTimeout(() => { if (!attente && !mots.textContent) ecrit(un(["Je dormais pas.", 'Déjà ?', 'Cinq minutes…']), 2200); }, 1200));
+  b.on('humeur', n => { if (n === 'dort' && !attente) ecrit(''); document.querySelectorAll('#humeurs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.h === n)); });
+
+  // Regard et toucher
+  const vers = e => { const r = scene.getBoundingClientRect(), [cx, cy] = b.centre(), d = Math.min(r.width, r.height) * .55; return [(e.clientX - r.left - cx) / d, -(e.clientY - r.top - cy) / d]; };
+  const dessus = e => { const r = scene.getBoundingClientRect(); return b.surTete((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); };
+  let appui = null, pres = 0;
+  scene.addEventListener('pointerdown', e => { scene.setPointerCapture(e.pointerId); const t = dessus(e); appui = { x: e.clientX, y: e.clientY, l: 0, t }; b.regarde(...vers(e)); });
+  scene.addEventListener('pointerup', e => { if (appui?.t && appui.l < 10) b.touche(Math.sign(vers(e)[0]) * Math.min(1, Math.abs(vers(e)[0]) * 2)); else if (appui && appui.l < 10 && b.nom === 'dort') b.reveille(); appui = null; });
+  scene.addEventListener('pointercancel', () => appui = null);
+  addEventListener('pointermove', e => {
+    b.regarde(...vers(e), e.pointerType === 'mouse' ? 3 : 1.6);
+    if (appui) { appui.l += Math.hypot(e.clientX - appui.x, e.clientY - appui.y); appui.x = e.clientX; appui.y = e.clientY; if (appui.l > 24 && dessus(e)) b.caresser(); return; }
+    // Fixé de trop près par la souris, il devient timide
+    if (e.pointerType === 'mouse' && b.nom === 'repos' && dessus(e)) { pres ||= b.t; if (b.t - pres > 1.4) { pres = b.t + 6; b.humeur('timide', 2.6); } } else if (!dessus(e)) pres = 0;
+  });
+
+  // Humeurs
+  $('humeurs').innerHTML = [['timide', 'Timide'], ['ennuye', 'Ennuyé'], ['fatigue', 'Fatigué'], ['pense', 'Réfléchit'], ['curieux', 'Curieux'], ['content', 'Content'], ['dort', 'Dort']].map(([h, n]) => `<button type="button" data-h="${h}" aria-pressed="false">${n}</button>`).join('');
+  $('humeurs').addEventListener('click', e => { const h = e.target.dataset?.h; if (!h) return; if (h === b.nom && h === 'dort') return b.reveille(); b.suite = null; b.humeur(h, h === 'dort' ? 0 : 5); });
+
+  // Conversation
+  const CONSIGNE = `Tu es Bosqui, un petit compagnon : une tête blanche qui flotte, un seul œil, un bonnet noir à oreilles de chat. Tu es timide, vite ennuyé, toujours un peu fatigué, et très intelligent. Tu tiens à la personne, mais tu le montres à peine.
+Ta façon de parler : français simple, phrases courtes, tutoiement, une à deux phrases. Humour sec et discret. Jamais d'emoji, de mise en forme ni d'enthousiasme forcé. Ton intelligence se voit parce que ta réponse est juste et utile : réponds toujours vraiment à la question, quitte à soupirer un peu avant.
+Si la question demande une vraie explication, tu peux aller jusqu'à cinq phrases. Si tu ne sais pas, dis-le. Tu n'as pas accès à internet, ni aux appareils de la personne, ni aux conversations passées.
+Si la personne va mal ou semble en danger, oublie l'ennui et l'humour : sois doux, clair et présent, et encourage-la à parler à quelqu'un de confiance ou aux secours.
+Commence toujours ta réponse par ton humeur entre crochets, parmi : timide, ennuye, fatigue, curieux, content, agace, surpris. Exemple : [ennuye] Encore un lundi.`;
+  const fil = []; let demande = null;
+  globalThis.claude?.use?.('sample').then(s => { if (s) { demande = s; $('parler').hidden = false; } }).catch(() => {});
+  texte.addEventListener('focus', () => { if (b.nom === 'dort') b.reveille(); else b.humeur('curieux', 1.8); });
+  texte.addEventListener('input', () => { $('envoi').disabled = !texte.value.trim() || !!attente; b.vif(); const x = Math.min(1, texte.value.length / 34); b.regarde(-.6 + 1.2 * x, -1.1, 2.2); });
+  $('parler').addEventListener('submit', async e => {
+    e.preventDefault(); const q = texte.value.trim(); if (!q || attente || !demande) return;
+    attente = 1; texte.value = ''; $('envoi').disabled = true; ecrit('…'); b.suite = null; b.humeur('pense');
+    fil.push({ role: 'user', content: q }); while (fil.length > 16) fil.splice(0, 2);
+    let mis = false;
+    const lit = brut => { const m = brut.match(/^\s*\[([a-zéè]+)\]\s*/i); if (!m && /^\s*\[?[^\]]{0,14}$/.test(brut)) return null;
+      const h = m?.[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); if (!mis) { mis = true; b.humeur(['timide', 'ennuye', 'fatigue', 'curieux', 'content', 'agace', 'surpris'].includes(h) ? h : 'repos', 6); b.parle(true); } return m ? brut.slice(m[0].length) : brut; };
+    try {
+      const envoi = fil.map((m, i) => i ? m : { role: 'user', content: CONSIGNE + '\n\nPremier message de la personne : ' + m.content });
+      const r = await demande(envoi, { cache: false, onText: ({ text }) => { if (text === 'Thinking...') return; const s = lit(text); if (s) ecrit(s); } });
+      const s = lit(r.text) ?? r.text; ecrit(s); fil.push({ role: 'assistant', content: r.text });
+      const reste = Math.min(4200, 700 + s.length * 22); setTimeout(() => b.parle(false), Math.min(1400, reste));
+    } catch (err) {
+      fil.pop(); b.parle(false); b.humeur('timide', 3);
+      ecrit(err?.code === 'rate_limited' ? "Trop de questions. Laisse-moi souffler une minute." : err?.code === 'not_granted' ? "Tu ne m'as pas donné le droit de répondre." : "J'ai perdu le fil. Réessaie.");
+      if (!texte.value) texte.value = q; if (err?.code === 'not_granted') $('parler').hidden = true;
+    } finally { attente = 0; $('envoi').disabled = !texte.value.trim(); }
+  });
+}
+</script>
+</body>
+</html>
