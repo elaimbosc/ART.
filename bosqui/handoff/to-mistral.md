@@ -230,3 +230,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/docs/impression-bonnet.md`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : aucune de Mistral
+
+### 2026-12-26 — Bonnet prêt à imprimer
+
+- Statut : découpé dans Cura, pas encore imprimé
+- Contexte lu : `bosqui/docs/impression-bonnet.md`
+- Travail réalisé : fichier d'impression pour l'Anycubic Vyper, 3 h 59 selon Cura
+- Fichiers ajoutés ou modifiés : `bosqui/docs/impression-bonnet.md`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : premier essai d'impression par l'utilisateur
