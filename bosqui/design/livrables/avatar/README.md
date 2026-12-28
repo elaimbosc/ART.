@@ -35,7 +35,7 @@ Le tricot est une normal map, et les poils sont 8 fines couches dessinées en un
 
 `b.entre()` joue l'entrée (environ 2 secondes) : la tête grossit, l'œil s'entrouvre et regarde en l'air, le bonnet lui tombe dessus, puis il se réveille avec le « + ». Sans bonnet, on voit son crâne et ses deux cornes, que les oreilles du bonnet recouvrent. `bosqui-entree.mp4` montre le résultat. Si l'appareil demande moins d'animations, il se réveille directement.
 
-`b.dessine(4)` trace une bouche rouge au marqueur plat (environ 2,5 secondes), Bosqui la suit de l'œil. Elle reste le nombre de secondes donné, puis s'efface. Sans effet pendant l'entrée.
+`b.dessine(4)` trace une bouche rouge au marqueur plat sur la vitre de l'écran (environ 1 seconde). Bosqui recule et suit la pointe de l'œil, puis s'approche derrière la bouche et prend la pose. La bouche est fixée à la caméra, pas à la tête. Elle reste le nombre de secondes donné, puis s'efface. Sans effet pendant l'entrée.
 
 ## Films
 

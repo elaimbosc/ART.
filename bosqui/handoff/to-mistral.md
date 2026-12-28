@@ -287,3 +287,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/` (nouveau fichier `bouche.js`, chargé par `avatar.js`)
 - Questions pour Mistral : aucune
 - Prochaine action attendue : si tu as déjà copié l'avatar, ajoute `bouche.js` à côté de `avatar.js`
+
+### 2026-12-27 — Bouche au marqueur, version 2
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : retour de l'utilisateur (plus vite, marqueur sur l'écran, Bosqui s'approche et pose, arc plus courbé)
+- Travail réalisé : `dessine()` refait, trait courbé dans `bouche.js`, film refait
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js` et `bouche.js` ensemble

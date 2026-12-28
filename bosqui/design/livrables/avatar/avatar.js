@@ -15,8 +15,8 @@ export const HUMEURS = {
   content: { paupiere: .30, bas: .62, oreilles: .5, roulis: .07, tangage: -.05, iris: 1.08, y: 2 },
   agace:   { paupiere: .57, oreilles: -.25, pente: .2, tangage: .08, iris: .9 },
   surpris: { paupiere: .03, oreilles: 1, iris: .74, tangage: -.09, y: 5, z: -3 },
-  dessin:  { paupiere: .30, tangage: .03, gy: -.3, iris: .94, oreilles: .3 },
-  blase:   { paupiere: .5, gy: -.05, oreilles: -.15, y: -1 },
+  dessin:  { paupiere: .26, tangage: .03, gy: -.2, iris: .9, oreilles: .5, z: -70 },
+  blase:   { paupiere: .5, gy: -.05, oreilles: -.1, tangage: -.02, z: 50 },
   boude:   { paupiere: .62, oreilles: -.5, lacet: Math.PI, tangage: .06, y: -2 },
   dort:    { paupiere: 1, oreilles: -.9, tangage: .27, roulis: .1, y: -7, bonnet: .5 },
 };
@@ -156,15 +156,15 @@ export class Bosqui {
       fragmentShader: 'varying vec2 q;uniform float f;void main(){float d=max(0.,1.-length(q));gl_FragColor=vec4(0.,0.,0.,f*d*d*(3.-2.*d));}' }));
     this.sol.rotation.x = -Math.PI / 2; this.sol.position.y = -73; s.add(this.sol);
     this.rayon = new THREE.Raycaster();
-    // Bouche dessinée : devant la tête, elle la suit en plus calme
-    const L = trait.x1 - trait.x0, E = .057, pts = trait.chemin.map(([x, y]) => new THREE.Vector3((x - trait.x0) / L, (y - trait.y0) / L, 0));
+    // Bouche dessinée sur la vitre de l'écran : fixée à la caméra, elle ne bouge pas avec la tête
+    const L = trait.x1 - trait.x0, pts = trait.chemin.map(([x, y]) => new THREE.Vector3((x - trait.x0) / L, (y - trait.y0) / L, 0));
     for (let i = 1; i < 21; i++) pts[i].z = pts[i - 1].z + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); const T = pts[20].z; pts.forEach(p => p.z /= T);
     this.trait = { pts, u: new THREE.Vector2(0, 0) };
     const encre = new THREE.TextureLoader().load(trait.img, () => { this.encre = true; }); encre.flipY = true; encre.anisotropy = 4;
-    const h = trait.y1 - trait.y0, m = new THREE.Mesh(new THREE.PlaneGeometry(L * E, h * E), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fragmentShader: BOUCHE_F,
+    const h = trait.y1 - trait.y0, m = new THREE.Mesh(new THREE.PlaneGeometry(L, h), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fragmentShader: BOUCHE_F,
       vertexShader: 'varying vec2 q;void main(){q=vec2(uv.x,1.-uv.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', uniforms: { uT: { value: encre }, pts: { value: pts }, u: { value: this.trait.u } } }));
-    m.position.set(((trait.x0 + trait.x1) / 2 - 968) * E, -16 - ((trait.y0 + trait.y1) / 2 - 1165) * E, 42); m.renderOrder = 9; m.frustumCulled = false;
-    this.levres = new THREE.Group(); this.levres.add(m); this.levres.visible = false; s.add(this.levres);
+    m.position.set((trait.x0 + trait.x1) / 2 - 981, 1180 - (trait.y0 + trait.y1) / 2, 0); m.renderOrder = 9; m.frustumCulled = false;
+    this.levres = new THREE.Group(); this.levres.add(m); this.levres.visible = false; this.cam.add(this.levres); s.add(this.cam);
   }
   // Bonnet en laine : relief du tricot (normal map) + quelques coques de poils, en un seul appel de dessin
   habille(P) {
@@ -233,15 +233,16 @@ export class Bosqui {
     if (u > SOL + .42) { this.e = null; this.gonfle = 1; this.chute = this.penche = 0; this.reveille(); }
   }
   // Une bouche rouge se dessine au marqueur plat, il la suit de l'œil. garde : secondes avant qu'elle s'efface.
-  dessine(garde = 4) { if (this.e) return; this.pique = 0; this.finPlus = 0; this.suite = null; this.humeur('dessin'); this.m = { u: 0, garde, k: 1, d: 0 }; this.trait.u.set(0, 0); }
+  dessine(garde = 4) { if (this.e) return; this.pique = 0; this.finPlus = 0; this.suite = null; this.humeur('dessin'); this.d.z -= 260; this.m = { u: 0, garde }; this.trait.u.set(0, 0); }
   marque(dt) {
-    const M = this.m, N = COINS.length - 1, C = .27, A = .45, u = M.u += dt, f = Math.min(N, Math.max(0, (u - A) / C)), i = Math.min(N - 1, Math.floor(f)), z = this.trait.pts, w = f - i, k = w + (w * w * (3 - 2 * w) - w) * .7;
+    const M = this.m, N = COINS.length - 1, C = .115, A = .1, u = M.u += dt, f = Math.min(N, Math.max(0, (u - A) / C)), i = Math.min(N - 1, Math.floor(f)), z = this.trait.pts, w = f - i, k = w + (w * w * (3 - 2 * w) - w) * .7;
     const s = z[COINS[i]].z + (z[COINS[i + 1]].z - z[COINS[i]].z) * k, fin = A + N * C; this.trait.u.y = u < A ? 0 : s >= 1 ? 1.1 : s;
     if (u < fin) { let j = 0; while (j < 19 && z[j + 1].z < s) j++; const a = z[j], b = z[j + 1], t = borne((s - a.z) / (b.z - a.z), 0, 1); this.regarde((a.x + (b.x - a.x) * t - .5) * 1.9, -.35 - (a.y + (b.y - a.y) * t) * 1.5, .12); }
-    else if (!M.pose) { M.pose = 1; M.d = -2.6; this.d.ecrase -= 1.6; this.d.oreilles += 7; this.cligne.a = this.t + .12; this.oeil.jusque = 0; this.saut = { x: 0, y: 0, a: this.t + 2 }; if (this.nom === 'dessin') this.humeur('blase', M.garde); }
-    M.d += (180 * (1 - M.k) - 11 * M.d) * dt; M.k += M.d * dt;   // petit rebond quand le trait est fini
+    else if (!M.pose) { M.pose = 1; this.oeil.jusque = 0; this.saut = { x: 0, y: 0, a: this.t + 3 }; if (this.nom === 'dessin') { this.humeur('blase', M.garde); this.d.z += 130; this.cligne.a = this.t + .5; } }   // il s'approche et prend la pose
     if (u > fin + M.garde || (M.pose && this.nom === 'dort') || this.e) { M.x = (M.x || 0) + dt / .7; this.trait.u.x = M.x * M.x; if (M.x > 1.05) { this.m = null; } }
-    this.levres.scale.set(2 - M.k, M.k, 1); this.levres.visible = !!this.m;
+    // même place à l'écran pour tous les formats
+    const pr = this.cam.position.z - 90, E = 2 * Math.tan(Math.PI * 11 / 180) * pr * Math.min(.8, this.cam.aspect) * 1.0 / (trait.x1 - trait.x0);
+    this.levres.position.copy(this.cam.worldToLocal(new THREE.Vector3(0, -17, 90))); this.levres.scale.set(E, E, 1); this.levres.visible = !!this.m;
   }
   reveille() { this.v.plus = 1; this.d.plus = 0; this.finPlus = this.t + .85; this.humeur('surpris', 1.1); this.suite = ['timide', 2.6]; this.dit('reveil'); }
   touche(cote = 0) {
@@ -299,7 +300,7 @@ export class Bosqui {
 
     // Pose
     const v = this.v, g = this.calme ? 0 : 1, lent = dort ? .62 : 1;
-    this.ph = (this.ph || 0) + dt * lent; const p = this.ph, flotte = (Math.sin(p * 1.45) * 3 + Math.sin(p * .83 + 1) * 1.3) * g, souffle = Math.sin(p * 1.45 + .9) * (dort ? .016 : .007) * g;
+    this.ph = (this.ph || 0) + dt * lent; const p = this.ph, calmePose = this.pose = (this.pose ?? 1) + ((this.nom === 'blase' ? .3 : 1) - (this.pose ?? 1)) * Math.min(1, dt * 4), flotte = calmePose * (Math.sin(p * 1.45) * 3 + Math.sin(p * .83 + 1) * 1.3) * g, souffle = Math.sin(p * 1.45 + .9) * (dort ? .016 : .007) * g;
     const B = this.corps; B.position.set(Math.sin(p * .61) * 1.6 * g + v.lacet * (Math.abs(v.lacet) < 1 ? 5 : 0), v.y + flotte, v.z);
     B.rotation.set(v.tangage + Math.sin(p * .97) * .018 * g, v.lacet + Math.sin(p * .53) * .03 * g, v.roulis + Math.sin(p * .71 + 2) * .024 * g, 'YXZ');
     const q = borne(v.ecrase + souffle, .8, 1.2); const gr = this.gonfle ?? 1; B.scale.set(gr / Math.sqrt(q), gr * q, gr / Math.sqrt(q)); if (gr < 1) B.rotation.y -= (1 - gr) * .9;
@@ -310,7 +311,7 @@ export class Bosqui {
     const o = -v.oreilles * (v.oreilles < 0 ? .95 : .3) + borne(this.d.y * .004, -.2, .2), ti = this.tic.v * Math.sin(t * 46) * .12 * g;
     this.uO.value.set(-(o + (this.tic.c ? 0 : ti)), -(o + (this.tic.c ? ti : 0)));
     this.uV.value.set(borne(-this.d.lacet * .35 + this.d.roulis * .3, -1, 1), borne(-this.d.y * .012, -.8, .8) + (this.chute > 8 ? 1.2 : 0), borne(-this.d.z * .01, -.5, .5));
-    if (this.m) { this.levres.position.copy(B.position).multiplyScalar(.8); this.levres.position.x *= .3; this.levres.rotation.set(B.rotation.x * .4, B.rotation.y * .12, B.rotation.z * .7, 'YXZ'); }
+    this.sol.position.z = B.position.z;
     const U = this.u; U.regard.value.set(v.gx, v.gy); U.iris.value = v.iris; U.bas.value = borne(v.bas, 0, 1); U.pente.value = v.pente; U.plus.value = borne(v.plus, 0, 1);
     U.paupiere.value = borne(v.paupiere + (1 - v.paupiere) * (ferme * ferme * (3 - 2 * ferme)), 0, 1);
     const ht = B.position.y; this.sol.scale.set((47 + ht * .5) * gr, (17 + ht * .2) * gr, 1); this.uS.value = borne(.34 - ht * .008, .12, .5) * Math.min(1, gr);
