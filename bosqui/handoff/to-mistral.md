@@ -314,3 +314,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js`
+
+### 2026-12-27 — Bouche au marqueur, sur le bas de l'œil
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : l'utilisateur annule la consigne « ne pas couvrir l'œil » de l'entrée précédente
+- Travail réalisé : tête revenue à sa hauteur, bouche sur le bas de l'œil, grand trait gardé, film refait
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js`
