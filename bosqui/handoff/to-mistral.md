@@ -296,3 +296,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js` et `bouche.js` ensemble
+
+### 2026-12-27 — Bouche au marqueur, hésitation
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : retour de l'utilisateur (Bosqui surpris et curieux avant la pose)
+- Travail réalisé : quatre poses ajoutées entre le trait et la pose finale, film refait
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js`

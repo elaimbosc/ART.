@@ -16,6 +16,10 @@ export const HUMEURS = {
   agace:   { paupiere: .57, oreilles: -.25, pente: .2, tangage: .08, iris: .9 },
   surpris: { paupiere: .03, oreilles: 1, iris: .74, tangage: -.09, y: 5, z: -3 },
   dessin:  { paupiere: .26, tangage: .03, gy: -.2, iris: .9, oreilles: .5, z: -70 },
+  choc:    { paupiere: .02, oreilles: 1, iris: .7, gy: -.3, tangage: -.07, y: 5, z: -85 },
+  louche:  { paupiere: .2, oreilles: .7, iris: 1.02, roulis: .2, tangage: .1, gy: -.35, z: -12 },
+  doute:   { paupiere: .27, oreilles: .3, iris: 1, roulis: -.17, tangage: .08, gy: -.35, z: 8 },
+  recul:   { paupiere: .36, oreilles: -.3, iris: .92, gy: .1, z: -42 },
   blase:   { paupiere: .5, gy: -.05, oreilles: -.1, tangage: -.02, z: 50 },
   boude:   { paupiere: .62, oreilles: -.5, lacet: Math.PI, tangage: .06, y: -2 },
   dort:    { paupiere: 1, oreilles: -.9, tangage: .27, roulis: .1, y: -7, bonnet: .5 },
@@ -60,6 +64,8 @@ const BOUCHE_F = `precision highp float;varying vec2 q;uniform sampler2D uT;unif
 void main(){float e=texture2D(uT,vec2(q.x,1.-q.y)).r,m=1e9,s=0.;vec2 p=vec2(q.x,q.y*${((trait.y1 - trait.y0) / (trait.x1 - trait.x0)).toFixed(4)});
   for(int i=0;i<20;i++){vec2 a=pts[i].xy,b=pts[i+1].xy-a;float k=clamp(dot(p-a,b)/dot(b,b),0.,1.);vec2 v=p-a-b*k;float d=dot(v,v);if(d<m){m=d;s=mix(pts[i].z,pts[i+1].z,k);}}
   gl_FragColor=vec4(1.,0.,0.,e*smoothstep(-.0012,.0012,u.y-s)*smoothstep(-.0012,.0012,s-u.x));}`;
+// Devant la bouche : sursaut, un œil sur chaque bout, un doute, puis il se lance. [seconde, humeur, regard x, y, élan]
+const HESITE = [[0, 'choc', 0, -.3, -190], [.62, 'louche', -1, -.4, 60], [1.3, 'doute', 1, -.4, 40], [1.95, 'recul', 0, .35, -150], [2.6, 'blase', 0, 0, 130]];
 const COINS = [0, 2, 5, 7, 10, 12, 15, 17, 20];   // un coup de marqueur entre deux coins
 
 // Oreilles pliées, en commun entre la laine et les poils
@@ -233,13 +239,16 @@ export class Bosqui {
     if (u > SOL + .42) { this.e = null; this.gonfle = 1; this.chute = this.penche = 0; this.reveille(); }
   }
   // Une bouche rouge se dessine au marqueur plat, il la suit de l'œil. garde : secondes avant qu'elle s'efface.
-  dessine(garde = 4) { if (this.e) return; this.pique = 0; this.finPlus = 0; this.suite = null; this.humeur('dessin'); this.d.z -= 260; this.m = { u: 0, garde }; this.trait.u.set(0, 0); }
+  dessine(garde = 4) { if (this.e) return; this.pique = 0; this.finPlus = 0; this.suite = null; this.humeur('dessin'); this.d.z -= 260; this.m = { u: 0, n: 0, garde }; this.trait.u.set(0, 0); }
   marque(dt) {
     const M = this.m, N = COINS.length - 1, C = .115, A = .1, u = M.u += dt, f = Math.min(N, Math.max(0, (u - A) / C)), i = Math.min(N - 1, Math.floor(f)), z = this.trait.pts, w = f - i, k = w + (w * w * (3 - 2 * w) - w) * .7;
     const s = z[COINS[i]].z + (z[COINS[i + 1]].z - z[COINS[i]].z) * k, fin = A + N * C; this.trait.u.y = u < A ? 0 : s >= 1 ? 1.1 : s;
     if (u < fin) { let j = 0; while (j < 19 && z[j + 1].z < s) j++; const a = z[j], b = z[j + 1], t = borne((s - a.z) / (b.z - a.z), 0, 1); this.regarde((a.x + (b.x - a.x) * t - .5) * 1.9, -.35 - (a.y + (b.y - a.y) * t) * 1.5, .12); }
-    else if (!M.pose) { M.pose = 1; this.oeil.jusque = 0; this.saut = { x: 0, y: 0, a: this.t + 3 }; if (this.nom === 'dessin') { this.humeur('blase', M.garde); this.d.z += 130; this.cligne.a = this.t + .5; } }   // il s'approche et prend la pose
-    if (u > fin + M.garde || (M.pose && this.nom === 'dort') || this.e) { M.x = (M.x || 0) + dt / .7; this.trait.u.x = M.x * M.x; if (M.x > 1.05) { this.m = null; } }
+    else if (M.n < HESITE.length && u > fin + HESITE[M.n][0]) {
+      const [, h, x, y, el] = HESITE[M.n], avant = M.n ? HESITE[M.n - 1][1] : 'dessin'; M.n++; this.oeil.jusque = 0;
+      if (this.nom === avant) { this.humeur(h, h === 'blase' ? M.garde : 0); this.saut = { x, y, a: this.t + 3 }; this.d.z += el; this.cligne.a = this.t + (h === 'recul' ? .16 : h === 'blase' ? .5 : 9); if (h === 'choc') this.d.ecrase += 2; } else M.n = 9;
+    }
+    if (u > fin + HESITE[4][0] + M.garde || (M.n && this.nom === 'dort') || this.e) { M.x = (M.x || 0) + dt / .7; this.trait.u.x = M.x * M.x; if (M.x > 1.05) this.m = null; }
     // même place à l'écran pour tous les formats
     const pr = this.cam.position.z - 90, E = 2 * Math.tan(Math.PI * 11 / 180) * pr * Math.min(.8, this.cam.aspect) * 1.0 / (trait.x1 - trait.x0);
     this.levres.position.copy(this.cam.worldToLocal(new THREE.Vector3(0, -17, 90))); this.levres.scale.set(E, E, 1); this.levres.visible = !!this.m;
