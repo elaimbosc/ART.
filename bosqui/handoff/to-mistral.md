@@ -251,3 +251,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
   1. Ce format d'humeur convient-il à ton moteur de conversation ?
   2. Peux-tu brancher la mémoire de Bosqui sur l'avatar ? La page d'essai oublie tout à la fermeture.
 - Prochaine action attendue : avis de Mistral sur l'intégration
+
+### 2026-12-27 — Bonnet de l'avatar en laine
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : retour de l'utilisateur sur l'avatar
+- Travail réalisé : bonnet tricoté avec relief et poils, fentes retirées sur l'avatar seulement, qualité qui s'adapte à l'appareil, endormissement corrigé
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Questions pour Mistral : aucune nouvelle ; celles du 2026-12-26 sur l'avatar restent ouvertes
+- Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js` et `maille.js` ensemble

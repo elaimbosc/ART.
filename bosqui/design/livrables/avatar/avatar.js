@@ -52,6 +52,37 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`;
 
+// Oreilles pliées, en commun entre la laine et les poils
+const PLIE = `float cote=position.x<0.?-1.:1.;float poids=smoothstep(22.,40.,abs(position.x))*smoothstep(20.,40.,position.y);
+  float ang=(cote<0.?uO.x:uO.y)*poids*cote;float ca=cos(ang),sa=sin(ang);mat2 tour=mat2(ca,sa,-sa,ca);vec2 pivot=vec2(cote*28.,24.);`;
+// Tricot en coordonnées polaires autour du sommet : 45 côtes de 2 mailles, comme les rainures du robot
+const TRICOT = `
+vec3 lu(float col,vec2 q,float n,vec4 g){vec2 u=vec2(q.x*n/3.,q.y/4.);return textureGrad(uT,u,vec2(g.x*n/3.,g.y/4.),vec2(g.z*n/3.,g.w/4.)).rgb;}
+vec3 tricot(vec3 p,out float h,out float creux){
+  vec3 d=p-vec3(0.,2.,1.);float rho=length(d.xz),th=atan(d.x,d.z)/6.2831853,s=-atan(rho,d.y)*42./2.45;
+  float a=dFdx(th),b=dFdy(th);a-=floor(a+.5);b-=floor(b+.5);vec4 g=vec4(a,dFdx(s),b,dFdy(s));
+  vec3 t=mix(lu(45.,vec2(th,s),45.,g),lu(90.,vec2(th,s),90.,g),smoothstep(12.,17.,rho));
+  float bord=smoothstep(2.,7.,rho),c=cos(th*6.2831853*45.),revers=1.-smoothstep(11.,15.,p.y);
+  float cote=bord*mix(1.,.45,revers);
+  h=mix(.75,t.b,bord);creux=mix(1.,mix(.28,1.,smoothstep(-1.,.1,c)),cote);
+  return vec3((t.rg-.5)*2.6*bord+vec2(sin(th*6.2831853*45.)*.75*(1.-.5*c)*cote,0.),1.);
+}`;
+const POILS_V = `uniform vec2 uO;uniform vec3 uV;uniform float uN;varying vec3 vO,vN,vOn,vP;varying float vH;
+void main(){${PLIE}vH=(float(gl_InstanceID)+.6)/uN;vec3 n=normal;vO=position;vOn=n;
+  vec3 p=position+n*1.5*vH+(vec3(0.,-.35,0.)+uV*.9)*vH*vH;p.xy=tour*(p.xy-pivot)+pivot;n.xy=tour*n.xy;
+  vN=normalMatrix*n;vec4 q=modelViewMatrix*vec4(p,1.);vP=q.xyz;gl_Position=projectionMatrix*q;}`;
+const POILS_F = `precision highp float;varying vec3 vO,vN,vOn,vP;varying float vH;
+vec3 ha(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+void main(){
+  vec3 n=normalize(vOn),p=vO*2.3;p+=(sin(vO.yzx*1.7+vO.zxy*.9)*.55+sin(vO.zxy*3.1)*.3)*vH*1.3;   // les poils ondulent
+  vec3 c=floor(p),r=ha(c+97.);float l=r.x*r.x*r.x*1.2;if(vH>l)discard;
+  vec3 f=fract(p)-.5-(ha(c+11.)-.5)*.5;f-=n*dot(f,n);
+  float e=.30*(1.-.75*vH/l),d=length(f),a=clamp((e-d)/max(fwidth(d),.02)+.5,0.,1.);if(a<.08)discard;
+  vec3 N=normalize(vN),V=normalize(-vP);float bord=1.-max(dot(N,V),0.);
+  float lum=.055+.075*(N.y*.5+.5)+.085*max(dot(N,normalize(vec3(-.4,.7,.6)))*.7+.3,0.)+.16*bord*bord*bord*(.4+.6*(N.y*.5+.5));
+  gl_FragColor=vec4(vec3(1.,1.,1.05)*lum*(.35+.5*vH)*(.75+.5*r.y)+.014,a*.85);
+}`;
+
 function geo(o) {
   const lit = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
   const g = new THREE.BufferGeometry(), p = lit(o.p, Int16Array);
@@ -71,7 +102,7 @@ export class Bosqui {
     this.scene();
     this.o = new ResizeObserver(() => this.taille()); this.o.observe(canvas); this.taille();
     let avant = 0;
-    const boucle = ms => { this.raf = requestAnimationFrame(boucle); const dt = Math.min((ms - avant) / 1000, .05); avant = ms; if (dt > 0) this.pas(dt); };
+    const boucle = ms => { this.raf = requestAnimationFrame(boucle); const dt = Math.min((ms - avant) / 1000, .05); this.mesure((ms - avant) / 1000); avant = ms; if (dt > 0) this.pas(dt); };
     this.raf = requestAnimationFrame(boucle);
   }
   on(nom, f) { (this.ecoute[nom] ??= []).push(f); return this; }
@@ -99,17 +130,7 @@ export class Bosqui {
     const l = geo(maille.logo); l.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(maille.logo.uv), 2));
     const im = new THREE.TextureLoader().load(maille.logo.img); im.anisotropy = 8;
     this.corps.add(new THREE.Mesh(l, new THREE.MeshBasicMaterial({ map: im, transparent: true, opacity: .2, depthWrite: false, toneMapped: false })));
-    const laine = P({ color: 0x121215, roughness: .72, sheen: 1, sheenRoughness: .5, sheenColor: new THREE.Color(.16, .16, .18), envMapIntensity: .95 });
-    this.uO = { value: new THREE.Vector2() };
-    laine.onBeforeCompile = m => {
-      m.uniforms.uO = this.uO;
-      const plie = `float cote=position.x<0.?-1.:1.;float poids=smoothstep(22.,40.,abs(position.x))*smoothstep(20.,40.,position.y);
-        float ang=(cote<0.?uO.x:uO.y)*poids*cote;float ca=cos(ang),sa=sin(ang);mat2 tour=mat2(ca,sa,-sa,ca);`;
-      m.vertexShader = 'uniform vec2 uO;\n' + m.vertexShader
-        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${plie}objectNormal.xy=tour*objectNormal.xy;`)
-        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvec2 pivot=vec2(cote*28.,24.);transformed.xy=tour*(transformed.xy-pivot)+pivot;`);
-    };
-    this.bonnet = new THREE.Group(); this.bonnet.add(new THREE.Mesh(geo(maille.bonnet), laine)); this.corps.add(this.bonnet);
+    this.habille(P);
     this.u = { regard: { value: new THREE.Vector2() }, iris: { value: 1 }, paupiere: { value: 1 }, bas: { value: 0 }, pente: { value: 0 }, plus: { value: 0 } };
     const oeil = new THREE.Mesh(new THREE.CircleGeometry(24.2, 96), new THREE.ShaderMaterial({ vertexShader: OEIL_V, fragmentShader: OEIL_F, uniforms: this.u, toneMapped: false }));
     oeil.position.set(0, -3.95 + .1, 32.7 + .4); oeil.rotation.x = -.2443; this.corps.add(oeil);
@@ -121,9 +142,41 @@ export class Bosqui {
     this.sol.rotation.x = -Math.PI / 2; this.sol.position.y = -73; s.add(this.sol);
     this.rayon = new THREE.Raycaster();
   }
+  // Bonnet en laine : relief du tricot (normal map) + quelques coques de poils, en un seul appel de dessin
+  habille(P) {
+    const g = geo(maille.bonnet), im = new THREE.TextureLoader().load(maille.tricot);
+    im.wrapS = im.wrapT = THREE.RepeatWrapping; im.anisotropy = 4;
+    this.uO = { value: new THREE.Vector2() }; this.uV = { value: new THREE.Vector3() };
+    const laine = P({ color: 0xffffff, roughness: .93, sheen: 1, sheenRoughness: .42, sheenColor: new THREE.Color(.05, .05, .057), specularIntensity: .35, envMapIntensity: 1.1 });
+    laine.onBeforeCompile = m => {
+      Object.assign(m.uniforms, { uO: this.uO, uT: { value: im } });
+      m.vertexShader = 'uniform vec2 uO;varying vec3 vO,vTan;\n' + m.vertexShader
+        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${PLIE}vO=position;vec3 tg=vec3(position.z-1.,0.,-position.x);tg.xy=tour*tg.xy;vTan=normalMatrix*tg;objectNormal.xy=tour*objectNormal.xy;`)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.xy=tour*(transformed.xy-pivot)+pivot;');
+      m.fragmentShader = 'uniform sampler2D uT;varying vec3 vO,vTan;float hautMaille,creux;\n' + TRICOT + '\n' + m.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          vec3 pente=tricot(vO,hautMaille,creux);
+          diffuseColor.rgb=mix(vec3(.002),vec3(.019,.019,.0215),hautMaille*hautMaille)*creux;`)
+        .replace('#include <normal_fragment_maps>', `vec3 tt=normalize(vTan-normal*dot(normal,vTan)),bb=cross(normal,tt);normal=normalize(normal*pente.z+tt*pente.x+bb*pente.y);`);
+    };
+    this.bonnet = new THREE.Group(); this.bonnet.add(new THREE.Mesh(g, laine)); this.corps.add(this.bonnet);
+    const f = new THREE.InstancedBufferGeometry(); f.setAttribute('position', g.attributes.position); f.setAttribute('normal', g.attributes.normal);
+    f.setIndex(new THREE.BufferAttribute(g.index.array.slice(0, maille.bonnet.dehors), 1));
+    this.poils = new THREE.Mesh(f, new THREE.ShaderMaterial({ vertexShader: POILS_V, fragmentShader: POILS_F, uniforms: { uO: this.uO, uV: this.uV, uN: this.uN = { value: 8 } }, transparent: true, toneMapped: false }));
+    this.poils.frustumCulled = false; this.bonnet.add(this.poils); this.niveau = 0; this.qualite(0);
+  }
+  // 0 : tout. 3 : sans poils, image plus légère.
+  qualite(n) { this.niveau = n; const c = [8, 5, 3, 0][n]; this.poils.visible = c > 0; this.poils.geometry.instanceCount = c; this.uN.value = c || 1; this.net = [2, 2, 1.5, 1.25][n]; if (this.o) this.taille(); }
+  // Si l'appareil peine, on allège. Si alléger ne change rien (30 images/s imposées en économie d'énergie), on remet la qualité.
+  mesure(dt) {
+    if (this.fige || dt > .12) return; const m = this.chrono ??= { n: -40, s: 0 }; if (++m.n <= 0) return; m.s += dt; if (m.n < 50) return;
+    const moy = m.s / m.n; m.n = -12; m.s = 0;
+    if (m.avant && moy > m.avant * .88) { this.fige = true; return this.qualite(m.de); }
+    m.avant = 0; if (moy > .0205 && this.niveau < 3) { m.avant = moy; m.de = this.niveau; this.qualite(this.niveau + 1); }
+  }
   taille() {
     const w = this.c.clientWidth, h = this.c.clientHeight; if (!w || !h) return;
-    this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h, false);
+    this.r.setPixelRatio(Math.min(devicePixelRatio || 1, this.net || 2)); this.r.setSize(w, h, false);
     this.cam.aspect = w / h; const t = Math.tan(Math.PI * 11 / 180), dist = Math.max(168 / 2 / t, 136 / 2 / t / this.cam.aspect);
     this.cam.position.set(0, 14, dist); this.cam.lookAt(0, -12, 0); this.cam.updateProjectionMatrix();
   }
@@ -155,7 +208,7 @@ export class Bosqui {
   // --- Sa vie à lui ---
   vie() {
     const t = this.t;
-    if (this.fin && t > this.fin) { this.fin = 0; const s = this.suite; this.suite = null; s ? this.humeur(...s) : (this.nom = 'repos', this.dit('humeur', 'repos')); }
+    if (this.fin && t > this.fin) { this.fin = 0; const s = this.suite, d = this.dernier; this.suite = null; s ? (this.humeur(...s), this.dernier = d) : (this.nom = 'repos', this.dit('humeur', 'repos')); }
     if (this.nom === 'dort' || !this.vivant) return;
     const seul = t - this.dernier, libre = this.nom === 'repos' && !this.bouche;
     if (libre && seul > 55) return this.dors();
@@ -200,6 +253,7 @@ export class Bosqui {
     this.bonnet.rotation.set(-.085 + v.bonnet * .1 + this.lag.b, this.lag.a, 0); this.bonnet.position.y = .8 - v.bonnet * .8 + borne(-this.d.y * .012, -.4, 1.6);
     const o = -v.oreilles * (v.oreilles < 0 ? .95 : .3) + borne(this.d.y * .004, -.2, .2), ti = this.tic.v * Math.sin(t * 46) * .12 * g;
     this.uO.value.set(-(o + (this.tic.c ? 0 : ti)), -(o + (this.tic.c ? ti : 0)));
+    this.uV.value.set(borne(-this.d.lacet * .35 + this.d.roulis * .3, -1, 1), borne(-this.d.y * .012, -.8, .8), borne(-this.d.z * .01, -.5, .5));
     const U = this.u; U.regard.value.set(v.gx, v.gy); U.iris.value = v.iris; U.bas.value = borne(v.bas, 0, 1); U.pente.value = v.pente; U.plus.value = borne(v.plus, 0, 1);
     U.paupiere.value = borne(v.paupiere + (1 - v.paupiere) * (ferme * ferme * (3 - 2 * ferme)), 0, 1);
     const ht = B.position.y; this.sol.scale.set(47 + ht * .5, 17 + ht * .2, 1).setZ(1); this.uS.value = borne(.34 - ht * .008, .12, .5);

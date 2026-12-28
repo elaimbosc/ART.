@@ -4,6 +4,7 @@ Tête flottante animée, tirée du modèle v4. Un seul œil, dessiné en direct.
 
 - `avatar.js` : le personnage, sans interface. À réutiliser dans l'application.
 - `maille.js` : formes 3D allégées, générées par `maille.py`.
+- `tricot.py`, `tricot.jpg` : maille répétable du bonnet (relief et hauteur), déjà incluse dans `maille.js`.
 - `index.html` : page d'essai. La conversation passe par Claude et ne marche que dans la version publiée sur claude.ai. Ailleurs, le champ de texte reste caché.
 
 Three.js 0.160.0 est le seul module extérieur, chargé sous le nom `three`. Servir les fichiers par HTTP, pas en les ouvrant directement.
@@ -22,3 +23,9 @@ b.on('humeur', nom => {});  // aussi : 'touche', 'caresse', 'reveil'
 Humeurs : `repos`, `timide`, `ennuye`, `fatigue`, `curieux`, `pense`, `content`, `agace`, `surpris`, `boude`, `dort`.
 
 Seul, il regarde autour de lui, soupire, pique du nez, puis s'endort après 55 secondes. Le « + » du robot s'affiche au réveil.
+
+## Bonnet en laine
+
+Pour l'avatar seulement : pas de fentes d'aération. Le modèle à imprimer les garde.
+
+Le tricot est une normal map, et les poils sont 8 fines couches dessinées en un seul appel. Si l'appareil passe durablement sous 49 images par seconde, l'avatar réduit les poils puis la résolution. `b.qualite(0)` à `b.qualite(3)` règle le niveau à la main, 3 étant sans poils.

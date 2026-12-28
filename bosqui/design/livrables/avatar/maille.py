@@ -54,8 +54,22 @@ def coque():
     out['logo']=dict(p=b(np.round(G*250),'<i2'),uv=[round(float(c),4) for c in np.c_[(X.ravel()+1)/2,(Y.ravel()+1)/2].ravel()],i=b(T.ravel(),'<u2'),img='data:image/png;base64,'+base64.b64encode(f.getvalue()).decode());print('logo',W,round(H,1),len(f.getvalue()))
 LOGO='logo.png'  # image du logo BOSC, fond transparent (non incluse)
 coque()
-piece('bonnet',22000,50);piece('masque',3550)
+
+def bonnet():
+    # Bonnet sans fentes ni rainures sculptees (copie du modele) : le tricot est fait par la texture
+    d=json.load(open(AV));b=[b for b in d['bodies'] if 'bonnet' in b['id']][0];s=d['shapes'][b['shape']]
+    P=np.frombuffer(base64.b64decode(s['positions']),'<f4').reshape(-1,3);P=np.stack([P[:,0],P[:,2],-P[:,1]],1)-C;F=np.frombuffer(base64.b64decode(s['indices']),'<u4').reshape(-1,3)
+    w=trimesh.Trimesh(P,F,process=False);w.merge_vertices(merge_norm=True,merge_tex=True);w.update_faces(w.nondegenerate_faces())
+    v,f=fs.simplify(w.vertices.astype(np.float32),w.faces.astype(np.int32),target_count=17000)
+    s=trimesh.graph.smooth_shade(trimesh.Trimesh(v,f,process=False),angle=np.radians(60));v,f,nn=map(np.asarray,(s.vertices,s.faces,s.vertex_normals))
+    k=lambda a,t:base64.b64encode(a.astype(t).tobytes()).decode()
+    fn,c=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),v[f].mean(1)-[0,4,1];fn/=np.linalg.norm(fn,axis=1)[:,None]+1e-9
+    # faces du dehors seulement, pour les poils
+    _,ray,_=trimesh.Trimesh(v,f,process=False).ray.intersects_location(v[f].mean(1)+fn*.05,fn,multiple_hits=False);cache=np.zeros(len(f),bool);cache[ray]=True
+    dehors=((fn*c).sum(1)>0)&(~cache|(c[:,1]>16))
+    out['bonnet']=dict(p=k(np.round(v*250),'<i2'),n=k(np.round(nn*127),'i1'),i=k(np.r_[f[dehors],f[~dehors]].ravel(),'<u2'),dehors=int(dehors.sum())*3)
+    out['tricot']='data:image/jpeg;base64,'+base64.b64encode(open('tricot.jpg','rb').read()).decode()
+    print('bonnet',len(v),len(f),'dehors',dehors.sum(),v.min(0).round(1),v.max(0).round(1))
+AV='bonnet_sans_fentes.json'  # export du bonnet sans fentes ni rainures (non inclus)
+bonnet();piece('masque',3550)
 open('maille.js','w').write('// Formes allégées du modèle Bosqui v4, en 1/250 mm. Fichier généré par maille.py.\nexport default '+json.dumps(out,separators=(',',':'))+';\n')
-b=np.asarray(src.geometry['bonnet'].vertices)*1000-C
-for x in range(-46,47,6):
-    q=b[(abs(b[:,0]-x)<3)];i=q[:,1].argmax();print(x,q[i].round(1),end=' | ')
