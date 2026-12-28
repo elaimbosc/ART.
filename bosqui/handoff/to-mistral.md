@@ -269,3 +269,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : appeler `b.entre()` à l'ouverture de l'application, à la place de `b.reveille()`
+
+### 2026-12-27 — Films de l'avatar
+
+- Statut : vidéos remises à l'utilisateur, pas publiées
+- Contexte lu : demande de l'utilisateur (une vidéo par animation, plus une devinette)
+- Travail réalisé : dix scènes calculées depuis la 3D
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/films/`, `bosqui/design/livrables/avatar/README.md`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : aucune

@@ -33,3 +33,7 @@ Le tricot est une normal map, et les poils sont 8 fines couches dessinées en un
 ## Entrée
 
 `b.entre()` joue l'entrée (environ 2 secondes) : la tête grossit, l'œil s'entrouvre et regarde en l'air, le bonnet lui tombe dessus, puis il se réveille avec le « + ». Sans bonnet, on voit son crâne et ses deux cornes, que les oreilles du bonnet recouvrent. `bosqui-entree.mp4` montre le résultat. Si l'appareil demande moins d'animations, il se réveille directement.
+
+## Films
+
+`films/scenes.js` décrit dix petites scènes (entrée, humeurs, sommeil, devinette) et `films/carrousel.py` les calcule en 1080 x 1350 à 60 images par seconde. Les vidéos ne sont pas dans le dépôt, elles pèsent environ 95 Mo. Les chemins des scripts sont à adapter.
