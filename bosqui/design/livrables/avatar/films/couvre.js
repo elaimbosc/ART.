@@ -1,0 +1,9 @@
+// Mesure, image par image, la part de l'œil (écran, puis anneau) passée sous l'encre
+async N=>{const b=bosqui,t=(await import('./bouche.js')).default,im=new Image();im.src=t.img;await im.decode();const k=document.createElement('canvas');k.width=im.width;k.height=im.height;const x=k.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,k.width,k.height).data;
+const V=b.levres.position.constructor,P=[];for(let a=0;a<90;a++)for(const q of[.3,.6,.85,1,1.1,1.2])P.push([q,Math.cos(a*.0698)*24.2*q,Math.sin(a*.0698)*24.2*q]);const L=t.x1-t.x0,h=t.y1-t.y0,z=b.trait.pts;b.r.render=()=>{};
+const O=[];let bas=0;for(let i=0;i<N;i++){window.im();if(!b.levres.visible)continue;b.s.updateMatrixWorld(true);b.cam.updateMatrixWorld(true);const m=b.levres.children[0],oe=b.corps.children.find(c=>c.material?.uniforms?.regard);let e=0,r=0;
+ const c=new V(0,-h/2,0).applyMatrix4(m.matrixWorld).project(b.cam);bas=Math.min(bas,c.y);
+ for(const [q,X,Y] of P){const p=new V(X,Y,0).applyMatrix4(oe.matrixWorld);const inv=m.matrixWorld.clone().invert(),A=p.clone().applyMatrix4(inv),C=b.cam.position.clone().applyMatrix4(inv),d=A.sub(C),w=C.add(d.multiplyScalar(-C.z/d.z)),u=w.x/L+.5,v=.5-w.y/h;if(u<0||u>=1||v<0||v>=1)continue;
+  if(D[4*(Math.floor(v*k.height)*k.width+Math.floor(u*k.width))]<25)continue;let g=1e9,s=0;const y=v*h/L;for(let j=0;j<20;j++){const a=z[j],B=z[j+1],bx=B.x-a.x,by=B.y-a.y,f=Math.min(1,Math.max(0,((u-a.x)*bx+(y-a.y)*by)/(bx*bx+by*by))),G=(u-a.x-bx*f)**2+(y-a.y-by*f)**2;if(G<g){g=G;s=a.z+(B.z-a.z)*f}}
+  if(s>b.trait.u.y)continue;q<=1?e++:r++}O.push([i,b.nom,e,r])}
+const R={};for(const [i,n,e,r] of O){const c=R[n]??=[0,0,0];c[0]=Math.max(c[0],e);c[1]=Math.max(c[1],r);if(e)c[2]++}return {max:R,total:P.length,basImage:bas}}

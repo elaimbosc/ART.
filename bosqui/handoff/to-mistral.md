@@ -305,3 +305,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js`
+
+### 2026-12-27 — Bouche au marqueur, plus grande
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : retour de l'utilisateur (trait plus grand, ne jamais couvrir l'œil)
+- Travail réalisé : trait agrandi, tête remontée pendant la scène, vérification image par image, film refait
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js`

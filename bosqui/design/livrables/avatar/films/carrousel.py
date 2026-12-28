@@ -2,7 +2,7 @@ import http.server,threading,functools,base64,subprocess as sp,sys,time
 from playwright.sync_api import sync_playwright
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
-apercu='--apercu' in sys.argv;noms=[a for a in sys.argv[1:] if a[0]!='-'];port=8200+int(noms[0][:2])+(50 if apercu else 0)
+apercu='--apercu' in sys.argv;noms=[a for a in sys.argv[1:] if a[0]!='-'];port=8200+int(noms[0][:2])+(50 if apercu else 0)+(70 if '--oeil' in sys.argv else 0)
 s=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(Q,directory='/home/claude/avatar'));threading.Thread(target=s.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'])
@@ -13,6 +13,7 @@ with sync_playwright() as p:
         g.goto(f'http://127.0.0.1:{port}/index.html');g.wait_for_function('window.bosqui&&bosqui.encre')
         g.evaluate("async()=>{const f=new FontFace('FigtreeB','url(t/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)');document.fonts.add(await f.load())}")
         g.add_script_tag(path='scenes.js');N=round(g.evaluate(f"(prepare('{nom}'),duree('{nom}'))")*60)
+        if '--oeil' in sys.argv: print(nom,g.evaluate('('+open('couvre.js').read()[open('couvre.js').read().index('async'):]+f')({N})'));g.close();continue
         if apercu:
             # quelques images seulement, le reste avance sans dessin
             import io;from PIL import Image

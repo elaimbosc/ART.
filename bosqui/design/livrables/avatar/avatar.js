@@ -15,12 +15,12 @@ export const HUMEURS = {
   content: { paupiere: .30, bas: .62, oreilles: .5, roulis: .07, tangage: -.05, iris: 1.08, y: 2 },
   agace:   { paupiere: .57, oreilles: -.25, pente: .2, tangage: .08, iris: .9 },
   surpris: { paupiere: .03, oreilles: 1, iris: .74, tangage: -.09, y: 5, z: -3 },
-  dessin:  { paupiere: .26, tangage: .03, gy: -.2, iris: .9, oreilles: .5, z: -70 },
-  choc:    { paupiere: .02, oreilles: 1, iris: .7, gy: -.3, tangage: -.07, y: 5, z: -85 },
-  louche:  { paupiere: .2, oreilles: .7, iris: 1.02, roulis: .2, tangage: .1, gy: -.35, z: -12 },
-  doute:   { paupiere: .27, oreilles: .3, iris: 1, roulis: -.17, tangage: .08, gy: -.35, z: 8 },
-  recul:   { paupiere: .36, oreilles: -.3, iris: .92, gy: .1, z: -42 },
-  blase:   { paupiere: .5, gy: -.05, oreilles: -.1, tangage: -.02, z: 50 },
+  dessin:  { paupiere: .26, tangage: .03, gy: -.2, iris: .9, oreilles: .5, y: 13, z: -70 },
+  choc:    { paupiere: .02, oreilles: 1, iris: .7, gy: -.3, tangage: -.07, y: 15, z: -85 },
+  louche:  { paupiere: .2, oreilles: .7, iris: 1.02, roulis: .2, tangage: .1, gy: -.35, y: 17, z: -12 },
+  doute:   { paupiere: .27, oreilles: .3, iris: 1, roulis: -.17, tangage: .08, gy: -.35, y: 23, z: 8 },
+  recul:   { paupiere: .36, oreilles: -.3, iris: .92, gy: .1, y: 15, z: -42 },
+  blase:   { paupiere: .5, gy: -.05, oreilles: -.1, tangage: -.02, y: 15, z: 50 },
   boude:   { paupiere: .62, oreilles: -.5, lacet: Math.PI, tangage: .06, y: -2 },
   dort:    { paupiere: 1, oreilles: -.9, tangage: .27, roulis: .1, y: -7, bonnet: .5 },
 };
@@ -66,6 +66,7 @@ void main(){float e=texture2D(uT,vec2(q.x,1.-q.y)).r,m=1e9,s=0.;vec2 p=vec2(q.x,
   gl_FragColor=vec4(1.,0.,0.,e*smoothstep(-.0012,.0012,u.y-s)*smoothstep(-.0012,.0012,s-u.x));}`;
 // Devant la bouche : sursaut, un œil sur chaque bout, un doute, puis il se lance. [seconde, humeur, regard x, y, élan]
 const HESITE = [[0, 'choc', 0, -.3, -190], [.62, 'louche', -1, -.4, 60], [1.3, 'doute', 1, -.4, 40], [1.95, 'recul', 0, .35, -150], [2.6, 'blase', 0, 0, 130]];
+const GRAND = 1.24, BAS = -12.5;   // taille du trait (1 = largeur de l'image) et hauteur : il passe sous l'œil sans le couvrir
 const COINS = [0, 2, 5, 7, 10, 12, 15, 17, 20];   // un coup de marqueur entre deux coins
 
 // Oreilles pliées, en commun entre la laine et les poils
@@ -250,8 +251,8 @@ export class Bosqui {
     }
     if (u > fin + HESITE[4][0] + M.garde || (M.n && this.nom === 'dort') || this.e) { M.x = (M.x || 0) + dt / .7; this.trait.u.x = M.x * M.x; if (M.x > 1.05) this.m = null; }
     // même place à l'écran pour tous les formats
-    const pr = this.cam.position.z - 90, E = 2 * Math.tan(Math.PI * 11 / 180) * pr * Math.min(.8, this.cam.aspect) * 1.0 / (trait.x1 - trait.x0);
-    this.levres.position.copy(this.cam.worldToLocal(new THREE.Vector3(0, -17, 90))); this.levres.scale.set(E, E, 1); this.levres.visible = !!this.m;
+    const pr = this.cam.position.z - 90, E = 2 * Math.tan(Math.PI * 11 / 180) * pr * Math.min(.8, this.cam.aspect) * GRAND / (trait.x1 - trait.x0);
+    this.levres.position.copy(this.cam.worldToLocal(new THREE.Vector3(0, BAS, 90))); this.levres.scale.set(E, E, 1); this.levres.visible = !!this.m;
   }
   reveille() { this.v.plus = 1; this.d.plus = 0; this.finPlus = this.t + .85; this.humeur('surpris', 1.1); this.suite = ['timide', 2.6]; this.dit('reveil'); }
   touche(cote = 0) {
