@@ -260,3 +260,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
 - Questions pour Mistral : aucune nouvelle ; celles du 2026-12-26 sur l'avatar restent ouvertes
 - Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js` et `maille.js` ensemble
+
+### 2026-12-27 — Entrée de l'avatar
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : demande de l'utilisateur (apparition en grossissant, bonnet qui tombe, cornes sous le bonnet)
+- Travail réalisé : animation `entre()`, crâne avec deux cornes, contour de l'œil refait
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : appeler `b.entre()` à l'ouverture de l'application, à la place de `b.reveille()`

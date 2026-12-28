@@ -36,13 +36,29 @@ def coque():
     for _ in range(4):
         k=np.linalg.lstsq(np.vstack([M*w[:,None],np.eye(M.shape[1])*.5]),np.r_[res*w,np.zeros(M.shape[1])],rcond=None)[0];z=res-M@k;w=np.where((w==.05)|(D[:,1]<-.7),w,1/(1+(z/1.)**2))
     print('ecart mm',np.percentile(np.abs(z[ir[ok]]),[50,90]).round(2));R=r+M@k;v=D*R[:,None]
-    v[:,1]=np.where(v[:,1]>16,16+(v[:,1]-16)*.35,v[:,1])          # le haut reste sous le bonnet
+    # le crane tient dans le creux du bonnet
+    cr=np.array([39.2,32.6,37.6]);co=np.array([0,4,1.]);a=((D/cr)**2).sum(1);bb=(-2*D*co/cr**2).sum(1);cc=((co/cr)**2).sum()-1;Re=(-bb+np.sqrt(bb*bb-4*a*cc))/(2*a)
+    k=np.clip((D[:,1]*R-2)/12,0,1);k=k*k*(3-2*k);R=R*(1-k)+np.minimum(R,Re)*k;k=np.clip((D[:,1]-.25)/.6,0,1);k=k*k*(3-2*k);R=R*(1-k)+Re*k
+    # volume lisse : crane + deux cornes sous les oreilles du bonnet
+    from skimage.measure import marching_cubes
+    from scipy.ndimage import gaussian_filter
+    pas=.8;gx,gy,gz=[np.arange(l,h,pas) for l,h in((-47,47),(-50,45),(-44,56))];G=np.stack(np.meshgrid(gx,gy,gz,indexing='ij'),-1).astype(np.float32);sh=G.shape[:3];G=G.reshape(-1,3)
+    n=np.linalg.norm(G,axis=1)+1e-6;Dg=G/n[:,None];ds,ix=cKDTree(D).query(Dg,k=4,workers=-1);w=1/(ds+1e-4)**2;S=n-(R[ix]*w).sum(1)/w.sum(1)
+    from scipy.interpolate import CubicSpline
+    K=np.array([(24.5,11,0,8.6),(28.6,20.5,-.3,7.7),(32,28.2,-.8,5.7),(33.9,33.8,-1,3.3),(34.1,38,-1,1.15)]);KS=CubicSpline(np.linspace(0,1,5),K)(np.linspace(0,1,60))   # corne en courbe continue, pointe vers l'interieur
+    q=np.abs(G)*[1,0,0]+G*[0,1,1];H=np.full(len(G),99.);pres=(q[:,0]>8)&(q[:,1]>-6);qq=q[pres];hh=H[pres]
+    for x,y,z,r in KS: hh=np.minimum(hh,np.linalg.norm(qq-[x,y,z],axis=1)-r)
+    H[pres]=hh
+    m=np.clip(.5+.5*(H-S)/6.5,0,1);S=H*(1-0)*(1-m)+S*m-6.5*m*(1-m)
+    S=gaussian_filter(S.reshape(sh),1.1);v,F,_,_=marching_cubes(S,0,spacing=(pas,)*3);v+=[gx[0],gy[0],gz[0]]
+    tt=trimesh.Trimesh(v,F,process=False);trimesh.smoothing.filter_taubin(tt,lamb=.5,nu=.52,iterations=14);v=np.asarray(tt.vertices)
+    v,F=fs.simplify(v.astype(np.float32),F.astype(np.int32),target_count=24000);v=v.astype(float)
+    if trimesh.Trimesh(v,F,process=False).volume<0:F=F[:,::-1]
     o=np.array([0,-3.95,32.7]);h=(v-o)@ax;h2=-3*np.log(np.exp(-h/3)+np.exp(-HF/3));v=v+(h2-h)[:,None]*ax;h=h2   # devant aplati derriere le contour de l'oeil
-    rr=np.linalg.norm((v-o)-h[:,None]*ax,axis=1)
-    f=s.faces[~((rr<25.8)&(h>-14))[s.faces].any(1)]                    # ouverture de l'oeil, cachee par le contour
-    n=np.asarray(trimesh.Trimesh(v,s.faces,process=False).vertex_normals);u=np.unique(f);ix=np.zeros(len(v),int);ix[u]=np.arange(len(u))
+    rr=np.linalg.norm((v-o)-h[:,None]*ax,axis=1);f=F[~((rr<25.8)&(h>-14))[F].any(1)]
+    n=np.asarray(trimesh.Trimesh(v,F,process=False).vertex_normals);u=np.unique(f);ix=np.zeros(len(v),int);ix[u]=np.arange(len(u))
     b=lambda a,t:base64.b64encode(a.astype(t).tobytes()).decode()
-    out['tete']=dict(p=b(np.round(v[u]*250),'<i2'),n=b(np.round(n[u]*127),'i1'),i=b(ix[f].ravel(),'<u2'));print('tete',len(u),len(f),v.min(0).round(1),v.max(0).round(1))
+    out['tete']=dict(p=b(np.round(v[u]*250),'<i2'),n=b(np.round(n[u]*127),'i1'),i=b(ix[f].ravel(),'<u2'));print('tete',len(u),len(f),v.min(0).round(1),v.max(0).round(1));global CRANE;CRANE=v[u]
     # logo BOSC, pose sur la coque a l'arriere
     from scipy.interpolate import RBFInterpolator
     from PIL import Image
@@ -55,6 +71,20 @@ def coque():
 LOGO='logo.png'  # image du logo BOSC, fond transparent (non incluse)
 coque()
 
+def anneau():
+    # Contour de l'oeil refait au tour, d'apres le profil du vrai : rond parfait, sans ergots ni fentes
+    m=src.geometry['masque'];P=np.asarray(m.vertices)*1000-C;o=np.array([0,-3.95,32.7]);ax=np.array([0,.2419,.9703]);up=np.array([0,.9703,-.2419]);h=(P-o)@ax;q=P-o-h[:,None]*ax;r=np.linalg.norm(q,axis=1);an=np.arctan2(q[:,0],q@up)
+    k=np.abs(np.abs(an)-1.75)<.2;hm=np.percentile(h[k],99.5);print('contour haut',round(hm,2),'r',r[k].min().round(2),r[k].max().round(2))
+    ri,re,b=23.2,28.3,1.7;a=np.linspace(0,np.pi/2,9);pr=[(re,-6)]+[(re-b+b*np.cos(t),hm-b+b*np.sin(t)) for t in a]+[(ri+1.9-.9*np.sin(t),hm-.9+.9*np.cos(t)) for t in a]+[(ri+.35,.9),(ri,.45),(ri,-1)]
+    pr=np.array(pr);d=np.gradient(pr,axis=0);nr=np.c_[-d[:,1],d[:,0]]*-1;nr/=np.linalg.norm(nr,axis=1)[:,None]+1e-9;n,M=160,len(pr);t=np.linspace(0,2*np.pi,n,endpoint=False);ra=np.sin(t)[:,None]*[1,0,0]+np.cos(t)[:,None]*up
+    v=(o+pr[None,:,1,None]*ax+pr[None,:,0,None]*ra[:,None]).reshape(-1,3);nn=(nr[None,:,1,None]*ax+nr[None,:,0,None]*ra[:,None]).reshape(-1,3)
+    A,B=np.meshgrid(np.arange(n),np.arange(M-1),indexing='ij');p=lambda x,y:((x%n)*M+y).ravel();f=np.vstack([np.c_[p(A,B),p(A+1,B),p(A,B+1)],np.c_[p(A+1,B),p(A+1,B+1),p(A,B+1)]])
+    fn=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);
+    if ((fn*nn[f[:,0]]).sum(1)).mean()<0:f=f[:,::-1]
+    if (nn[8*1+4]@ax)<0:nn=-nn
+    fn=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]])
+    if ((fn*nn[f[:,0]]).sum(1)).mean()<0:f=f[:,::-1]
+    k=lambda a,t:base64.b64encode(a.astype(t).tobytes()).decode();out['masque']=dict(p=k(np.round(v*250),'<i2'),n=k(np.round(nn*127),'i1'),i=k(f.ravel(),'<u2'));print('contour',len(v),len(f))
 def bonnet():
     # Bonnet sans fentes ni rainures sculptees (copie du modele) : le tricot est fait par la texture
     d=json.load(open(AV));b=[b for b in d['bodies'] if 'bonnet' in b['id']][0];s=d['shapes'][b['shape']]
@@ -69,7 +99,9 @@ def bonnet():
     dehors=((fn*c).sum(1)>0)&(~cache|(c[:,1]>16))
     out['bonnet']=dict(p=k(np.round(v*250),'<i2'),n=k(np.round(nn*127),'i1'),i=k(np.r_[f[dehors],f[~dehors]].ravel(),'<u2'),dehors=int(dehors.sum())*3)
     out['tricot']='data:image/jpeg;base64,'+base64.b64encode(open('tricot.jpg','rb').read()).decode()
+    r=trimesh.Trimesh(v,f,process=False);hh=CRANE[CRANE[:,1]>14];d=trimesh.proximity.signed_distance(r,hh);dd,_=cKDTree(v[f[dehors]].mean(1)).query(hh)
+    dir=(hh-[0,4,1])/np.linalg.norm(hh-[0,4,1],axis=1)[:,None];hit=r.ray.intersects_any(hh+dir*.01,dir);print('points du crane hors du bonnet',(~hit).sum(),'/',len(hh),'max y',hh[~hit][:,1].max() if (~hit).any() else 0)
     print('bonnet',len(v),len(f),'dehors',dehors.sum(),v.min(0).round(1),v.max(0).round(1))
 AV='bonnet_sans_fentes.json'  # export du bonnet sans fentes ni rainures (non inclus)
-bonnet();piece('masque',3550)
+bonnet();anneau()
 open('maille.js','w').write('// Formes allégées du modèle Bosqui v4, en 1/250 mm. Fichier généré par maille.py.\nexport default '+json.dumps(out,separators=(',',':'))+';\n')

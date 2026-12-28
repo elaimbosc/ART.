@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bosqui avatar</title>
-<meta name="claude:search" content="Un compagnon virtuel en 3D : une petite tête blanche flottante avec un œil rond et un bonnet noir à oreilles de chat. Il suit le doigt du regard, réagit aux touches et aux caresses, s'endort, se réveille et répond quand on lui écrit. Fond gris clair très épuré. Avatar, mascotte, agent virtuel, tête flottante animée.">
+<meta name="claude:search" content="Un compagnon virtuel en 3D : une petite tête blanche flottante avec un œil rond et un bonnet noir à oreilles de chat. Il suit le doigt du regard, réagit aux touches et aux caresses, s'endort, se réveille, fait son entrée quand son bonnet lui tombe sur la tête, et répond quand on lui écrit. Fond gris clair très épuré. Avatar, mascotte, agent virtuel, tête flottante animée.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e3e0db,#4a4846);--ink:light-dark(#161618,#f6f4f0);--doux:light-dark(#5b5853,#cfcbc4);--champ:light-dark(#fff,#2b2a29)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -53,7 +53,7 @@ try {
 } catch (e) { console.error(e); ecrit("La 3D n'a pas pu démarrer sur cet appareil."); }
 
 if (b) {
-  ecrit(''); b.reveille();
+  ecrit(''); b.entre();
   // Il réagit
   b.on('touche', n => { if (!attente) ecrit(n >= 5 ? '…' : n >= 3 ? un(['Arrête.', "C'est bon, là.", 'Sérieux.']) : un(['Hé.', 'Oh.', 'Hm ?', 'Doucement.']), 1700); });
   b.on('caresse', () => { if (!attente) ecrit(un(['Mmh.', '…ok.', "C'est pas désagréable."]), 1900); });
@@ -75,8 +75,8 @@ if (b) {
   });
 
   // Humeurs
-  $('humeurs').innerHTML = [['timide', 'Timide'], ['ennuye', 'Ennuyé'], ['fatigue', 'Fatigué'], ['pense', 'Réfléchit'], ['curieux', 'Curieux'], ['content', 'Content'], ['dort', 'Dort']].map(([h, n]) => `<button type="button" data-h="${h}" aria-pressed="false">${n}</button>`).join('');
-  $('humeurs').addEventListener('click', e => { const h = e.target.dataset?.h; if (!h) return; if (h === b.nom && h === 'dort') return b.reveille(); b.suite = null; b.humeur(h, h === 'dort' ? 0 : 5); });
+  $('humeurs').innerHTML = [['timide', 'Timide'], ['ennuye', 'Ennuyé'], ['fatigue', 'Fatigué'], ['pense', 'Réfléchit'], ['curieux', 'Curieux'], ['content', 'Content'], ['dort', 'Dort'], ['entree', 'Entrée']].map(([h, n]) => `<button type="button" data-h="${h}" aria-pressed="false">${n}</button>`).join('');
+  $('humeurs').addEventListener('click', e => { const h = e.target.dataset?.h; if (!h) return; if (h === 'entree') { ecrit(''); return b.entre(); } if (h === b.nom && h === 'dort') return b.reveille(); b.suite = null; b.humeur(h, h === 'dort' ? 0 : 5); });
 
   // Conversation
   const CONSIGNE = `Tu es Bosqui, un petit compagnon : une tête blanche qui flotte, un seul œil, un bonnet noir à oreilles de chat. Tu es timide, vite ennuyé, toujours un peu fatigué, et très intelligent. Tu tiens à la personne, mais tu le montres à peine.

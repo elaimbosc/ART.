@@ -29,3 +29,7 @@ Seul, il regarde autour de lui, soupire, pique du nez, puis s'endort après 55 s
 Pour l'avatar seulement : pas de fentes d'aération. Le modèle à imprimer les garde.
 
 Le tricot est une normal map, et les poils sont 8 fines couches dessinées en un seul appel. Si l'appareil passe durablement sous 49 images par seconde, l'avatar réduit les poils puis la résolution. `b.qualite(0)` à `b.qualite(3)` règle le niveau à la main, 3 étant sans poils.
+
+## Entrée
+
+`b.entre()` joue l'entrée (environ 2 secondes) : la tête grossit, l'œil s'entrouvre et regarde en l'air, le bonnet lui tombe dessus, puis il se réveille avec le « + ». Sans bonnet, on voit son crâne et ses deux cornes, que les oreilles du bonnet recouvrent. `bosqui-entree.mp4` montre le résultat. Si l'appareil demande moins d'animations, il se réveille directement.
