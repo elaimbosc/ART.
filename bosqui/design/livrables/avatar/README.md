@@ -4,6 +4,7 @@ Tête flottante animée, tirée du modèle v4. Un seul œil, dessiné en direct.
 
 - `avatar.js` : le personnage, sans interface. À réutiliser dans l'application.
 - `maille.js` : formes 3D allégées, générées par `maille.py`.
+- `bouche.js` : la bouche au marqueur (encre et chemin du geste), produite par `marqueur.py` depuis le dessin de Laurent. À garder à côté de `avatar.js`.
 - `tricot.py`, `tricot.jpg` : maille répétable du bonnet (relief et hauteur), déjà incluse dans `maille.js`.
 - `index.html` : page d'essai. La conversation passe par Claude et ne marche que dans la version publiée sur claude.ai. Ailleurs, le champ de texte reste caché.
 
@@ -33,6 +34,8 @@ Le tricot est une normal map, et les poils sont 8 fines couches dessinées en un
 ## Entrée
 
 `b.entre()` joue l'entrée (environ 2 secondes) : la tête grossit, l'œil s'entrouvre et regarde en l'air, le bonnet lui tombe dessus, puis il se réveille avec le « + ». Sans bonnet, on voit son crâne et ses deux cornes, que les oreilles du bonnet recouvrent. `bosqui-entree.mp4` montre le résultat. Si l'appareil demande moins d'animations, il se réveille directement.
+
+`b.dessine(4)` trace une bouche rouge au marqueur plat (environ 2,5 secondes), Bosqui la suit de l'œil. Elle reste le nombre de secondes donné, puis s'efface. Sans effet pendant l'entrée.
 
 ## Films
 

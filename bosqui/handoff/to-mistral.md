@@ -278,3 +278,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/films/`, `bosqui/design/livrables/avatar/README.md`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : aucune
+
+### 2026-12-27 — Bouche au marqueur
+
+- Statut : à valider par l'utilisateur
+- Contexte lu : dessin de l'utilisateur sur une capture de l'avatar
+- Travail réalisé : animation `dessine()`, tirée de son vrai trait ; bouton « Bouche » sur la page ; onzième film remis à l'utilisateur
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/` (nouveau fichier `bouche.js`, chargé par `avatar.js`)
+- Questions pour Mistral : aucune
+- Prochaine action attendue : si tu as déjà copié l'avatar, ajoute `bouche.js` à côté de `avatar.js`

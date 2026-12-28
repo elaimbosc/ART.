@@ -23,6 +23,7 @@
     '07-content': [5.2, [[.6, () => b.regarde(0, .5, .5)], ...Array.from({ length: 34 }, (_, n) => [.9 + n * .07, () => { b.caresser(); const a = n * .42; doigt = { x: 540 + Math.sin(a) * 170, y: 430 + Math.cos(a * 2) * 14, t: T, glisse: 1 }; b.regarde(Math.sin(a) * .35, .5, .3); }]), [1.5, () => dit('Mmh.')], [3.4, tait]]],
     '08-boude': [11.2, [[.7, () => { tap(610, 640); dit('Doucement.'); }], [2.2, () => { tap(450, 620); dit('Hm ?'); }], [3.6, () => { tap(620, 600); dit("C'est bon, là."); }], [4.6, () => tap(470, 660)], [5.3, () => { tap(600, 630); dit('…'); }], [6.9, tait], [9.6, () => dit('Hé.')], [10.9, tait]]],
     '09-dort': [8.4, [[.7, () => b.dors()], [4.3, () => { doigt = { x: 590, y: 620, t: T }; b.reveille(); }], [5.5, () => dit('Je dormais pas.')], [7.7, tait]]],
+    '11-bouche': [6.2, [[.75, () => b.dessine(9)]]],
     '10-devinette': [16.2, [[.4, () => { ecrit("t'as une devinette ?"); b.humeur('curieux', 2.4); }], [2.35, envoie], [2.6, () => { b.humeur('pense'); dit('…'); }],
       [4.2, () => { b.humeur('ennuye', 3.4); b.parle(true); tape('Bon. Je tombe sans jamais\nme faire mal. Je suis quoi ?'); }], [6.4, () => b.parle(false)], [8.3, tait],
       [8.6, () => { ecrit('aucune idée'); b.humeur('curieux', 1.6); }], [10.0, envoie], [10.4, () => { b.humeur('repos'); b.parle(true); dit('La nuit.'); }], [10.9, () => b.parle(false)],

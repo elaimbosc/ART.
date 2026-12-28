@@ -75,8 +75,8 @@ if (b) {
   });
 
   // Humeurs
-  $('humeurs').innerHTML = [['timide', 'Timide'], ['ennuye', 'Ennuyé'], ['fatigue', 'Fatigué'], ['pense', 'Réfléchit'], ['curieux', 'Curieux'], ['content', 'Content'], ['dort', 'Dort'], ['entree', 'Entrée']].map(([h, n]) => `<button type="button" data-h="${h}" aria-pressed="false">${n}</button>`).join('');
-  $('humeurs').addEventListener('click', e => { const h = e.target.dataset?.h; if (!h) return; if (h === 'entree') { ecrit(''); return b.entre(); } if (h === b.nom && h === 'dort') return b.reveille(); b.suite = null; b.humeur(h, h === 'dort' ? 0 : 5); });
+  $('humeurs').innerHTML = [['timide', 'Timide'], ['ennuye', 'Ennuyé'], ['fatigue', 'Fatigué'], ['pense', 'Réfléchit'], ['curieux', 'Curieux'], ['content', 'Content'], ['dort', 'Dort'], ['entree', 'Entrée'], ['bouche', 'Bouche']].map(([h, n]) => `<button type="button" data-h="${h}" aria-pressed="false">${n}</button>`).join('');
+  $('humeurs').addEventListener('click', e => { const h = e.target.dataset?.h; if (!h) return; if (h === 'bouche') { ecrit(''); return b.dessine(); } if (h === 'entree') { ecrit(''); return b.entre(); } if (h === b.nom && h === 'dort') return b.reveille(); b.suite = null; b.humeur(h, h === 'dort' ? 0 : 5); });
 
   // Conversation
   const CONSIGNE = `Tu es Bosqui, un petit compagnon : une tête blanche qui flotte, un seul œil, un bonnet noir à oreilles de chat. Tu es timide, vite ennuyé, toujours un peu fatigué, et très intelligent. Tu tiens à la personne, mais tu le montres à peine.

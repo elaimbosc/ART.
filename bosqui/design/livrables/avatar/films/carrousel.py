@@ -10,7 +10,7 @@ with sync_playwright() as p:
     for nom in noms:
         t0=time.time();g=b.new_page(viewport={'width':1080,'height':1350},device_scale_factor=1);g.on('pageerror',lambda e:print('ERR',e))
         g.route('**/three.module.min.js',lambda r:r.fulfill(body=three,content_type='text/javascript'));g.route('**/fonts.*',lambda r:r.abort())
-        g.goto(f'http://127.0.0.1:{port}/index.html');g.wait_for_function('window.bosqui')
+        g.goto(f'http://127.0.0.1:{port}/index.html');g.wait_for_function('window.bosqui&&bosqui.encre')
         g.evaluate("async()=>{const f=new FontFace('FigtreeB','url(t/node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)');document.fonts.add(await f.load())}")
         g.add_script_tag(path='scenes.js');N=round(g.evaluate(f"(prepare('{nom}'),duree('{nom}'))")*60)
         if apercu:
