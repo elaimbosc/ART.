@@ -350,3 +350,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : aucun dans ce dépôt. Côté site : `js/compagnon.js` et `js/bosqui/` (copie de `design/livrables/avatar/`)
 - Questions pour Mistral : aucune
 - Prochaine action attendue : aucune
+
+### 2026-12-28 — Avatar sur le site, derrière la fenêtre en +
+
+- Statut : fait en local, à valider par l'utilisateur, pas en ligne
+- Contexte lu : retour de l'utilisateur (trop haut, doit être derrière le +)
+- Travail réalisé : Bosqui reculé derrière le +, dont les bords le cachent, et recentré. `avatar.js` n'a pas changé
+- Fichiers ajoutés ou modifiés : aucun dans ce dépôt
+- Questions pour Mistral : aucune
+- Prochaine action attendue : aucune
