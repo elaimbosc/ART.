@@ -359,3 +359,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : aucun dans ce dépôt
 - Questions pour Mistral : aucune
 - Prochaine action attendue : aucune
+
+### 2026-12-28 — Avatar en ligne sur elaimbosc.art
+
+- Statut : validé par l'utilisateur, en ligne
+- Contexte lu : demande de mise en ligne de l'utilisateur
+- Travail réalisé : site publié avec Bosqui derrière la fenêtre en +
+- Fichiers ajoutés ou modifiés : aucun dans ce dépôt
+- Questions pour Mistral : aucune
+- Prochaine action attendue : aucune
