@@ -368,3 +368,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : aucun dans ce dépôt
 - Questions pour Mistral : aucune
 - Prochaine action attendue : aucune
+
+### 2026-12-28 — Tête prête à imprimer (robot de table)
+
+- Statut : contour de l'œil imprimé selon l'utilisateur ; tête découpée pour un essai, pas encore imprimée
+- Contexte lu : `tete.stl` du modèle v4
+- Travail réalisé : fichier d'impression de la tête pour l'Anycubic Vyper, environ 4 h 07 et 56 g de PLA blanc
+- Fichiers ajoutés ou modifiés : `bosqui/docs/impression-tete.md`, `bosqui/docs/impression-contour-oeil.md`, `bosqui/design/livrables/modele-v4/gcode/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : essai d'impression par l'utilisateur

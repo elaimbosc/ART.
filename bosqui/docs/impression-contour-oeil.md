@@ -1,6 +1,6 @@
 # Impression du contour de l'œil sur l'Anycubic Vyper
 
-Version d'essai, demandée par l'utilisateur le 2026-12-28. Pas encore imprimée. L'écran n'est pas acheté : la version finale attend sa mesure.
+Version d'essai, demandée par l'utilisateur le 2026-12-28. Imprimée une première fois le 2026-12-28, ajustement pas encore vérifié. L'écran n'est pas acheté : la version finale attend sa mesure.
 
 `design/livrables/modele-v4/gcode/AV_contour_oeil.gcode`, découpé avec PrusaSlicer 2.7.2 à partir de `stl/masque.stl` : **environ 23 min, 4 g de PLA noir**, 21 couches de 0,20 mm.
 
