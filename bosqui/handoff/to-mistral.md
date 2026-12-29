@@ -332,3 +332,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/` (sources et test ajoutés)
 - Questions pour Mistral : aucune
 - Prochaine action attendue : préciser « robot » ou « avatar » dans le titre de tes demandes
+
+### 2026-12-28 — Contour de l'œil prêt à imprimer (robot de table)
+
+- Statut : découpé pour un essai, pas encore imprimé
+- Contexte lu : `masque.stl` du modèle v4, `bosqui/docs/impression-bonnet.md`
+- Travail réalisé : fichier d'impression pour l'Anycubic Vyper, environ 23 min et 4 g de PLA noir
+- Fichiers ajoutés ou modifiés : `bosqui/docs/impression-contour-oeil.md`, `bosqui/design/livrables/modele-v4/gcode/`
+- Questions pour Mistral : aucune
+- Prochaine action attendue : essai d'impression par l'utilisateur
