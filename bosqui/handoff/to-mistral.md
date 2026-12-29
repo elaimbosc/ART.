@@ -341,3 +341,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/docs/impression-contour-oeil.md`, `bosqui/design/livrables/modele-v4/gcode/`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : essai d'impression par l'utilisateur
+
+### 2026-12-28 — Avatar sur le site elaimbosc.art
+
+- Statut : fait en local, à valider par l'utilisateur, pas en ligne
+- Contexte lu : demande de l'utilisateur (l'avatar remplace l'œil au fond du +)
+- Travail réalisé : avatar branché sur le site sans modifier `avatar.js`. Il arrive avec `entre()`, réagit avec `touche()` et s'endort quand on ressort
+- Fichiers ajoutés ou modifiés : aucun dans ce dépôt. Côté site : `js/compagnon.js` et `js/bosqui/` (copie de `design/livrables/avatar/`)
+- Questions pour Mistral : aucune
+- Prochaine action attendue : aucune
