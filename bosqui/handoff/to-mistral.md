@@ -323,3 +323,12 @@ Une entrée datée par passation. On n'efface pas l'historique.
 - Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/`
 - Questions pour Mistral : aucune
 - Prochaine action attendue : si tu as déjà copié l'avatar, reprends `avatar.js`
+
+### 2026-12-28 — Robot de table et avatar séparés
+
+- Statut : demandé par l'utilisateur
+- Contexte lu : dépôt et état des deux modèles
+- Travail réalisé : les deux modèles se suivent maintenant dans deux conversations distinctes. Robot à imprimer : `modele-v4/`, `gabarits-ecran/`. Compagnon virtuel : `avatar/`
+- Fichiers ajoutés ou modifiés : `bosqui/design/livrables/avatar/` (sources et test ajoutés)
+- Questions pour Mistral : aucune
+- Prochaine action attendue : préciser « robot » ou « avatar » dans le titre de tes demandes

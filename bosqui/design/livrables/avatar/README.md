@@ -39,4 +39,8 @@ Le tricot est une normal map, et les poils sont 8 fines couches dessinées en un
 
 ## Films
 
-`films/scenes.js` décrit dix petites scènes (entrée, humeurs, sommeil, devinette) et `films/carrousel.py` les calcule en 1080 x 1350 à 60 images par seconde. Les vidéos ne sont pas dans le dépôt, elles pèsent environ 95 Mo. Les chemins des scripts sont à adapter.
+`films/scenes.js` décrit onze petites scènes (entrée, humeurs, sommeil, devinette, bouche) et `films/carrousel.py` les calcule en 1080 x 1350 à 60 images par seconde. Les vidéos ne sont pas dans le dépôt, elles pèsent environ 95 Mo. Les chemins des scripts sont à adapter.
+
+## Reprendre le travail ailleurs
+
+`sources/built_av.json.gz` contient les formes du bonnet sans aération, que `maille.py` lit une fois décompressées. `films/essai.py` teste les boutons de la page. Les chemins sont à adapter.
